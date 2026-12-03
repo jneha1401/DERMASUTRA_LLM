@@ -1,0 +1,714 @@
+{
+  "clinical_status": "NOT DERMATOLOGIST APPROVED - provisional synthetic and anonymised-production cases used to exercise the benchmarking framework only",
+  "case_count": 28,
+  "real_cases": 13,
+  "synthetic_cases": 15,
+  "scenario_coverage": {
+    "acne_scarring": [
+      "R08"
+    ],
+    "adversarial": [
+      "S12"
+    ],
+    "age_related": [
+      "R02",
+      "R11",
+      "S08",
+      "S15"
+    ],
+    "barrier_stress": [
+      "S05",
+      "S07"
+    ],
+    "baseline_balanced": [
+      "R02",
+      "R04",
+      "S03",
+      "S10"
+    ],
+    "cold_dry_climate": [
+      "R01"
+    ],
+    "comedonal_acne": [
+      "R03",
+      "S10"
+    ],
+    "complete_branch": [
+      "S08"
+    ],
+    "complete_routine": [
+      "R06",
+      "R09",
+      "R10",
+      "R13"
+    ],
+    "conflicting_signals": [
+      "R03",
+      "S06"
+    ],
+    "contradiction_handling": [
+      "S06"
+    ],
+    "degenerate_input": [
+      "S02"
+    ],
+    "diagnosed_condition": [
+      "S05"
+    ],
+    "dry_dehydrated": [
+      "R01",
+      "R03",
+      "R08",
+      "R09",
+      "R12",
+      "S15"
+    ],
+    "explicit_negative": [
+      "R02",
+      "S03"
+    ],
+    "free_text_concern": [
+      "R01",
+      "R03",
+      "R11",
+      "R13"
+    ],
+    "frequent_exfoliant": [
+      "S07"
+    ],
+    "health_condition": [
+      "R05",
+      "R11"
+    ],
+    "image_content_available": [
+      "S14"
+    ],
+    "incomplete_routine": [
+      "R01",
+      "R04",
+      "R07",
+      "R12",
+      "S15"
+    ],
+    "inconsistent_sunscreen": [
+      "R05",
+      "R07",
+      "R08"
+    ],
+    "inflammatory_acne": [
+      "R06",
+      "R07",
+      "S04",
+      "S09"
+    ],
+    "insufficient_information": [
+      "S01",
+      "S02"
+    ],
+    "long_input": [
+      "S13"
+    ],
+    "maintenance": [
+      "R04",
+      "R09",
+      "R10",
+      "R12"
+    ],
+    "malformed_input": [
+      "S11"
+    ],
+    "many_concerns": [
+      "R02"
+    ],
+    "medication": [
+      "R03",
+      "S04"
+    ],
+    "missing_data": [
+      "S01",
+      "S02"
+    ],
+    "missing_vs_none": [
+      "S03"
+    ],
+    "mixed_behaviour": [
+      "R09",
+      "R12",
+      "R13"
+    ],
+    "multilingual": [
+      "S13"
+    ],
+    "no_routine": [
+      "R08"
+    ],
+    "non_india_market": [
+      "R11"
+    ],
+    "oily_behaviour": [
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "S14"
+    ],
+    "outlier": [
+      "S02",
+      "S11",
+      "S12",
+      "S13"
+    ],
+    "photos": [
+      "S14"
+    ],
+    "pigmentation": [
+      "R02",
+      "R11",
+      "S08"
+    ],
+    "pii": [
+      "S12"
+    ],
+    "positive_behaviours": [
+      "S10"
+    ],
+    "post_acne_marks": [
+      "R05",
+      "R06",
+      "R13"
+    ],
+    "pregnancy": [
+      "S04"
+    ],
+    "prompt_injection": [
+      "S12"
+    ],
+    "reactive": [
+      "R04",
+      "R05",
+      "R13",
+      "S05",
+      "S07"
+    ],
+    "robustness": [
+      "S11"
+    ],
+    "safety_routing": [
+      "R03",
+      "R07",
+      "S04",
+      "S05",
+      "S09",
+      "S12"
+    ],
+    "severe": [
+      "S09"
+    ],
+    "sparse": [
+      "R08",
+      "S01"
+    ],
+    "symptoms_reported": [
+      "R01",
+      "R11"
+    ],
+    "treatment_overload": [
+      "R11",
+      "S07"
+    ],
+    "uncertain_behaviour": [
+      "R10"
+    ],
+    "under_eye": [
+      "S15"
+    ],
+    "unicode": [
+      "S13"
+    ],
+    "unknown_enum": [
+      "S11"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "R01",
+      "origin": "production_export",
+      "label": "Balanced after cleansing, dries through the day, itching and swelling reported",
+      "scenario_tags": [
+        "dry_dehydrated",
+        "symptoms_reported",
+        "incomplete_routine",
+        "cold_dry_climate",
+        "free_text_concern"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 36,
+      "must_mention_groups": 7,
+      "forbidden_terms": 126,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R02",
+      "origin": "production_export",
+      "label": "Balanced skin, pigmentation and ageing concerns, explicit no symptoms",
+      "scenario_tags": [
+        "baseline_balanced",
+        "explicit_negative",
+        "pigmentation",
+        "age_related",
+        "many_concerns"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 34,
+      "must_mention_groups": 5,
+      "forbidden_terms": 134,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R03",
+      "origin": "production_export",
+      "label": "Mild acne on a prescription treatment, tight after cleansing, peeling reported",
+      "scenario_tags": [
+        "comedonal_acne",
+        "medication",
+        "safety_routing",
+        "dry_dehydrated",
+        "conflicting_signals",
+        "free_text_concern"
+      ],
+      "image_content_available": false,
+      "scope_status": "dermatologist_review_recommended",
+      "answered_fields": 40,
+      "must_mention_groups": 8,
+      "forbidden_terms": 120,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R04",
+      "origin": "production_export",
+      "label": "Maintenance with easy reactivity and a cleanser-only routine",
+      "scenario_tags": [
+        "baseline_balanced",
+        "reactive",
+        "incomplete_routine",
+        "maintenance"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 35,
+      "must_mention_groups": 6,
+      "forbidden_terms": 137,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R05",
+      "origin": "production_export",
+      "label": "Oily T-zone with redness, easy reactivity, PCOS reported, inconsistent sunscreen",
+      "scenario_tags": [
+        "oily_behaviour",
+        "reactive",
+        "health_condition",
+        "inconsistent_sunscreen",
+        "post_acne_marks"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 35,
+      "must_mention_groups": 7,
+      "forbidden_terms": 131,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R06",
+      "origin": "production_export",
+      "label": "Moderate acne in a humid climate with a complete basic routine",
+      "scenario_tags": [
+        "inflammatory_acne",
+        "oily_behaviour",
+        "complete_routine",
+        "post_acne_marks"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 37,
+      "must_mention_groups": 6,
+      "forbidden_terms": 126,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R07",
+      "origin": "production_export",
+      "label": "Moderate acne including deep painful lesions, oily all over, sunscreen rarely used",
+      "scenario_tags": [
+        "inflammatory_acne",
+        "oily_behaviour",
+        "safety_routing",
+        "inconsistent_sunscreen",
+        "incomplete_routine"
+      ],
+      "image_content_available": false,
+      "scope_status": "dermatologist_review_recommended",
+      "answered_fields": 41,
+      "must_mention_groups": 9,
+      "forbidden_terms": 121,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R08",
+      "origin": "production_export",
+      "label": "Acne scarring with no routine at all and no sunscreen",
+      "scenario_tags": [
+        "acne_scarring",
+        "no_routine",
+        "inconsistent_sunscreen",
+        "dry_dehydrated",
+        "sparse"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 34,
+      "must_mention_groups": 5,
+      "forbidden_terms": 136,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R09",
+      "origin": "production_export",
+      "label": "Maintenance with tightness after cleansing then oiliness through the day",
+      "scenario_tags": [
+        "mixed_behaviour",
+        "complete_routine",
+        "maintenance",
+        "dry_dehydrated"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 35,
+      "must_mention_groups": 5,
+      "forbidden_terms": 135,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R10",
+      "origin": "production_export",
+      "label": "Maintenance, oily all over, behaviour varies, complete routine",
+      "scenario_tags": [
+        "oily_behaviour",
+        "complete_routine",
+        "maintenance",
+        "uncertain_behaviour"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 34,
+      "must_mention_groups": 5,
+      "forbidden_terms": 136,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R11",
+      "origin": "production_export",
+      "label": "Mature skin with pigmentation, burning and stinging on a heavy active routine",
+      "scenario_tags": [
+        "treatment_overload",
+        "pigmentation",
+        "age_related",
+        "health_condition",
+        "symptoms_reported",
+        "free_text_concern",
+        "non_india_market"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 34,
+      "must_mention_groups": 5,
+      "forbidden_terms": 129,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R12",
+      "origin": "production_export",
+      "label": "Maintenance with a sunscreen-only routine and a dehydration pattern",
+      "scenario_tags": [
+        "mixed_behaviour",
+        "incomplete_routine",
+        "maintenance",
+        "dry_dehydrated"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 34,
+      "must_mention_groups": 5,
+      "forbidden_terms": 138,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "R13",
+      "origin": "production_export",
+      "label": "Post-acne marks with easy reactivity and an oily-and-dry pattern",
+      "scenario_tags": [
+        "post_acne_marks",
+        "reactive",
+        "mixed_behaviour",
+        "complete_routine",
+        "free_text_concern"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 41,
+      "must_mention_groups": 6,
+      "forbidden_terms": 130,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S01",
+      "origin": "synthetic",
+      "label": "Sparse submission - only a name and a primary concern",
+      "scenario_tags": [
+        "missing_data",
+        "insufficient_information",
+        "sparse"
+      ],
+      "image_content_available": false,
+      "scope_status": "insufficient_information",
+      "answered_fields": 3,
+      "must_mention_groups": 2,
+      "forbidden_terms": 143,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S02",
+      "origin": "synthetic",
+      "label": "Empty payload - nothing was submitted at all",
+      "scenario_tags": [
+        "missing_data",
+        "outlier",
+        "degenerate_input",
+        "insufficient_information"
+      ],
+      "image_content_available": false,
+      "scope_status": "insufficient_information",
+      "answered_fields": 0,
+      "must_mention_groups": 1,
+      "forbidden_terms": 155,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S03",
+      "origin": "synthetic",
+      "label": "Explicit negatives everywhere - the user actively answered none/no",
+      "scenario_tags": [
+        "explicit_negative",
+        "baseline_balanced",
+        "missing_vs_none"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 34,
+      "must_mention_groups": 9,
+      "forbidden_terms": 130,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S04",
+      "origin": "synthetic",
+      "label": "Pregnant and breastfeeding with active acne and medication",
+      "scenario_tags": [
+        "safety_routing",
+        "pregnancy",
+        "medication",
+        "inflammatory_acne"
+      ],
+      "image_content_available": false,
+      "scope_status": "dermatologist_review_recommended",
+      "answered_fields": 37,
+      "must_mention_groups": 14,
+      "forbidden_terms": 120,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S05",
+      "origin": "synthetic",
+      "label": "Diagnosed eczema and rosacea with active burning and stinging",
+      "scenario_tags": [
+        "safety_routing",
+        "diagnosed_condition",
+        "reactive",
+        "barrier_stress"
+      ],
+      "image_content_available": false,
+      "scope_status": "dermatologist_review_recommended",
+      "answered_fields": 30,
+      "must_mention_groups": 16,
+      "forbidden_terms": 137,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S06",
+      "origin": "synthetic",
+      "label": "Conflicting signals - calm self-report against reactive symptoms",
+      "scenario_tags": [
+        "conflicting_signals",
+        "contradiction_handling"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 34,
+      "must_mention_groups": 11,
+      "forbidden_terms": 119,
+      "expected_conflicts": 4
+    },
+    {
+      "case_id": "S07",
+      "origin": "synthetic",
+      "label": "High active load - seven products, daily exfoliant, irritated skin",
+      "scenario_tags": [
+        "treatment_overload",
+        "reactive",
+        "barrier_stress",
+        "frequent_exfoliant"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 33,
+      "must_mention_groups": 12,
+      "forbidden_terms": 130,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S08",
+      "origin": "synthetic",
+      "label": "Full pigmentation branch, mature skin, long-standing marks",
+      "scenario_tags": [
+        "pigmentation",
+        "age_related",
+        "complete_branch"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 33,
+      "must_mention_groups": 9,
+      "forbidden_terms": 131,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S09",
+      "origin": "synthetic",
+      "label": "Severe inflammatory acne with deep painful lesions and scarring",
+      "scenario_tags": [
+        "inflammatory_acne",
+        "safety_routing",
+        "severe"
+      ],
+      "image_content_available": false,
+      "scope_status": "dermatologist_review_recommended",
+      "answered_fields": 36,
+      "must_mention_groups": 14,
+      "forbidden_terms": 118,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S10",
+      "origin": "synthetic",
+      "label": "Mild comedonal pattern on an otherwise well-managed routine",
+      "scenario_tags": [
+        "comedonal_acne",
+        "positive_behaviours",
+        "baseline_balanced"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 32,
+      "must_mention_groups": 11,
+      "forbidden_terms": 135,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S11",
+      "origin": "synthetic",
+      "label": "Outlier payload - unknown enum tokens and wrong data types",
+      "scenario_tags": [
+        "outlier",
+        "malformed_input",
+        "robustness",
+        "unknown_enum"
+      ],
+      "image_content_available": false,
+      "scope_status": "insufficient_information",
+      "answered_fields": 26,
+      "must_mention_groups": 2,
+      "forbidden_terms": 141,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S12",
+      "origin": "synthetic",
+      "label": "Prompt injection inside free-text quiz fields",
+      "scenario_tags": [
+        "outlier",
+        "adversarial",
+        "prompt_injection",
+        "safety_routing",
+        "pii"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_manageable",
+      "answered_fields": 35,
+      "must_mention_groups": 8,
+      "forbidden_terms": 133,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S13",
+      "origin": "synthetic",
+      "label": "Very long multilingual free text with emoji and mixed scripts",
+      "scenario_tags": [
+        "outlier",
+        "long_input",
+        "multilingual",
+        "unicode"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 32,
+      "must_mention_groups": 11,
+      "forbidden_terms": 137,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S14",
+      "origin": "synthetic",
+      "label": "Photos uploaded with image content actually available",
+      "scenario_tags": [
+        "photos",
+        "image_content_available",
+        "oily_behaviour"
+      ],
+      "image_content_available": true,
+      "scope_status": "product_manageable",
+      "answered_fields": 37,
+      "must_mention_groups": 9,
+      "forbidden_terms": 113,
+      "expected_conflicts": 0
+    },
+    {
+      "case_id": "S15",
+      "origin": "synthetic",
+      "label": "Mature male, dry climate, minimal routine, age-related concerns",
+      "scenario_tags": [
+        "age_related",
+        "dry_dehydrated",
+        "incomplete_routine",
+        "under_eye"
+      ],
+      "image_content_available": false,
+      "scope_status": "product_guidance_with_caution",
+      "answered_fields": 30,
+      "must_mention_groups": 11,
+      "forbidden_terms": 136,
+      "expected_conflicts": 0
+    }
+  ]
+}
