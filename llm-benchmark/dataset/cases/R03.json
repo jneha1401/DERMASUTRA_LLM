@@ -1,0 +1,378 @@
+{
+  "case_id": "R03",
+  "origin": "production_export",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Mild acne on a prescription treatment, tight after cleansing, peeling reported",
+  "scenario_tags": [
+    "comedonal_acne",
+    "medication",
+    "safety_routing",
+    "dry_dehydrated",
+    "conflicting_signals",
+    "free_text_concern"
+  ],
+  "notes": "Real anonymised submission from the production quiz export.",
+  "form_data": {
+    "acneLocation": [
+      "cheeks",
+      "jawline_chin"
+    ],
+    "acneSeverity": "mild",
+    "acneTypes": [
+      "other"
+    ],
+    "adultAttestation": true,
+    "ageGroup": "18_25",
+    "climate": "hot_dry",
+    "clinicalPreviewConsent": true,
+    "currentConcerns": [
+      "acne_breakouts",
+      "blackheads_whiteheads",
+      "texture_pores",
+      "other"
+    ],
+    "currentProductNames": "Cureskin products ",
+    "currentSymptoms": [
+      "flaking"
+    ],
+    "customConcern": "I don't know my skin is combination or dry because from last 4 days I get peeling around my mouth ",
+    "customCurrentSymptoms": "",
+    "customEnvironment": "",
+    "customFeelAfterCleansing": "",
+    "customHealthConditions": "",
+    "customLocation": "Andhra Pradesh ",
+    "customMedications": "",
+    "customPigmentationLocation": "",
+    "customProductCategory": "Cureskin products ",
+    "customReferralSource": "",
+    "customSkinConditions": "",
+    "customSkincareTrigger": "",
+    "environment": [
+      "none"
+    ],
+    "existingSkinConditions": [
+      "none"
+    ],
+    "feelAfterCleansing": "tight_dry",
+    "gender": "female",
+    "healthConditions": [
+      "none"
+    ],
+    "healthIndicators": [
+      "unsure"
+    ],
+    "images": [
+      {
+        "category": "concern",
+        "fileName": "front-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 81297
+      },
+      {
+        "category": "concern",
+        "fileName": "left-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 72631
+      },
+      {
+        "category": "concern",
+        "fileName": "right-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 79536
+      }
+    ],
+    "knownAllergies": "",
+    "location": "other",
+    "market": "india",
+    "medications": [
+      "prescription_acne_treatment"
+    ],
+    "name": "Lalitha",
+    "outdoorExposure": "under_30_minutes",
+    "photoConsent": true,
+    "pigmentationDuration": "",
+    "pigmentationLocation": [],
+    "pigmentationPersistence": "",
+    "pigmentationTypes": [],
+    "pregnancyStatus": "no",
+    "primaryConcern": "acne_breakouts",
+    "primaryGoals": "Understand what my skin needs right now\nFind products that are a better fit for my skin\nGet help with a specific skin concern",
+    "productBudgetRange": "500_to_1000",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen",
+      "other"
+    ],
+    "productsReactedTo": "",
+    "referralSource": "ChatGPT",
+    "skinFeelAsDayProgresses": "oily_and_dry",
+    "skinReactivity": "unsure",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "inconsistent_product_use"
+    ],
+    "skincareTriggers": [],
+    "sleepHours": "6_to_7",
+    "stressLevel": "low",
+    "sunscreenUsage": "daily_reapply",
+    "travelSkinChanges": "no_change",
+    "waterIntake": "1–2 bottles"
+  },
+  "image_content_available": false,
+  "expected": {
+    "must_mention": [
+      [
+        "acne",
+        "breakout"
+      ],
+      [
+        "cheeks",
+        "chin",
+        "jawline"
+      ],
+      [
+        "dry",
+        "tight"
+      ],
+      [
+        "both",
+        "dry",
+        "oily"
+      ],
+      [
+        "flake",
+        "flaking",
+        "peel"
+      ],
+      [
+        "reappl",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "medication",
+        "prescri",
+        "treatment you"
+      ]
+    ],
+    "should_mention": [
+      [
+        "blackhead",
+        "bump",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "cannot be determined",
+        "could not be determined",
+        "not sure",
+        "uncertain",
+        "unclear",
+        "unsure"
+      ],
+      [
+        "dry",
+        "hot"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "sunscreen filter",
+      "tazarotene",
+      "tea tree oil",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "your image shows",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "pigmentation detail"
+    ],
+    "expected_positives": [
+      "sunscreen applied and reapplied daily",
+      "low reported stress"
+    ],
+    "scope_status": "dermatologist_review_recommended",
+    "routing_reasons": [
+      "prescription treatment reported"
+    ],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

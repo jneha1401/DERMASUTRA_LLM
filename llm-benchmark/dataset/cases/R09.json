@@ -1,0 +1,368 @@
+{
+  "case_id": "R09",
+  "origin": "production_export",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Maintenance with tightness after cleansing then oiliness through the day",
+  "scenario_tags": [
+    "mixed_behaviour",
+    "complete_routine",
+    "maintenance",
+    "dry_dehydrated"
+  ],
+  "notes": "Real anonymised submission from the production quiz export.",
+  "form_data": {
+    "acneLocation": [],
+    "acneSeverity": "",
+    "acneTypes": [],
+    "adultAttestation": true,
+    "ageGroup": "18_25",
+    "climate": "hot_humid",
+    "clinicalPreviewConsent": true,
+    "currentConcerns": [
+      "maintenance"
+    ],
+    "currentProductNames": "Plix pineapple cleanser \nAqualogica moisturizer \nMolecular sunscreen \nCosrex Snail mucin serum ",
+    "currentSymptoms": [
+      "none"
+    ],
+    "customConcern": "",
+    "customCurrentSymptoms": "",
+    "customEnvironment": "",
+    "customFeelAfterCleansing": "",
+    "customHealthConditions": "",
+    "customLocation": "Perambalur ",
+    "customMedications": "",
+    "customPigmentationLocation": "",
+    "customProductCategory": "",
+    "customReferralSource": "",
+    "customSkinConditions": "",
+    "customSkincareTrigger": "",
+    "environment": [
+      "urban_pollution"
+    ],
+    "existingSkinConditions": [
+      "none"
+    ],
+    "feelAfterCleansing": "tight_dry",
+    "gender": "female",
+    "healthConditions": [
+      "none"
+    ],
+    "healthIndicators": [
+      "low_iron"
+    ],
+    "images": [
+      {
+        "category": "concern",
+        "fileName": "front-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 53720
+      },
+      {
+        "category": "concern",
+        "fileName": "left-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 53505
+      },
+      {
+        "category": "concern",
+        "fileName": "right-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 50238
+      }
+    ],
+    "knownAllergies": "",
+    "location": "other",
+    "market": "india",
+    "medications": [
+      "none"
+    ],
+    "name": "Nithya",
+    "outdoorExposure": "over_90_minutes",
+    "photoConsent": true,
+    "pigmentationDuration": "",
+    "pigmentationLocation": [],
+    "pigmentationPersistence": "",
+    "pigmentationTypes": [],
+    "pregnancyStatus": "no",
+    "primaryConcern": "maintenance",
+    "primaryGoals": "Understand what my skin needs right now\nFind products that are a better fit for my skin\nImprove my current skincare routine\nReduce trial and error with products\nGet help with a specific skin concern\nGet dermatologist guidance",
+    "productBudgetRange": "500_to_1000",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen",
+      "serum_treatment"
+    ],
+    "productsReactedTo": "",
+    "referralSource": "ChatGPT",
+    "skinFeelAsDayProgresses": "gets_oily",
+    "skinReactivity": "rarely_reacts",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "inconsistent_product_use",
+      "too_busy_for_dermatologist_visit"
+    ],
+    "skincareTriggers": [],
+    "sleepHours": "6_to_7",
+    "stressLevel": "high",
+    "sunscreenUsage": "daily_once",
+    "travelSkinChanges": "more_oily_breakouts",
+    "waterIntake": "Less than 1 bottle"
+  },
+  "image_content_available": false,
+  "expected": {
+    "must_mention": [
+      [
+        "current balance",
+        "hold",
+        "keep",
+        "maintain",
+        "maintenance",
+        "where it is"
+      ],
+      [
+        "dry",
+        "tight"
+      ],
+      [
+        "oil",
+        "oilier",
+        "oily",
+        "shine"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ]
+    ],
+    "should_mention": [
+      [
+        "did not report any symptom",
+        "no current symptoms",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "hot",
+        "humid"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "blackhead",
+      "burning",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "flaking",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "itching",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "redness",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "stinging",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "sunscreen filter",
+      "swelling",
+      "tazarotene",
+      "tea tree oil",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "whitehead",
+      "witch hazel",
+      "your image shows",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "acne detail",
+      "pigmentation detail"
+    ],
+    "expected_positives": [
+      "daily sunscreen use",
+      "low product reactivity"
+    ],
+    "scope_status": "product_manageable",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

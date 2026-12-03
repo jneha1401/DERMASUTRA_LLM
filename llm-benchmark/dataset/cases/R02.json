@@ -1,0 +1,413 @@
+{
+  "case_id": "R02",
+  "origin": "production_export",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Balanced skin, pigmentation and ageing concerns, explicit no symptoms",
+  "scenario_tags": [
+    "baseline_balanced",
+    "explicit_negative",
+    "pigmentation",
+    "age_related",
+    "many_concerns"
+  ],
+  "notes": "Real anonymised submission from the production quiz export.",
+  "form_data": {
+    "acneLocation": [],
+    "acneSeverity": "",
+    "acneTypes": [],
+    "adultAttestation": true,
+    "ageGroup": "26_35",
+    "climate": "hot_dry",
+    "clinicalPreviewConsent": true,
+    "currentConcerns": [
+      "pigmentation_dark_spots",
+      "blackheads_whiteheads",
+      "texture_pores",
+      "visible_pores",
+      "uneven_skin_tone",
+      "tanning",
+      "dullness",
+      "dark_circles",
+      "puffy_eyes",
+      "fine_lines_aging"
+    ],
+    "currentProductNames": "Chetaphil cleanser, minimalist suncream,minus night cream ",
+    "currentSymptoms": [
+      "none"
+    ],
+    "customConcern": "",
+    "customCurrentSymptoms": "",
+    "customEnvironment": "",
+    "customFeelAfterCleansing": "",
+    "customHealthConditions": "",
+    "customLocation": "",
+    "customMedications": "",
+    "customPigmentationLocation": "",
+    "customProductCategory": "",
+    "customReferralSource": "",
+    "customSkinConditions": "I don't know ",
+    "customSkincareTrigger": "",
+    "environment": [
+      "urban_pollution"
+    ],
+    "existingSkinConditions": [
+      "other"
+    ],
+    "feelAfterCleansing": "comfortable_balanced",
+    "gender": "female",
+    "healthConditions": [
+      "none"
+    ],
+    "healthIndicators": [
+      "unsure"
+    ],
+    "images": [],
+    "knownAllergies": "",
+    "location": "chennai",
+    "market": "india",
+    "medications": [
+      "none"
+    ],
+    "name": "Kavitha",
+    "outdoorExposure": "over_90_minutes",
+    "photoConsent": false,
+    "pigmentationDuration": "",
+    "pigmentationLocation": [],
+    "pigmentationPersistence": "",
+    "pigmentationTypes": [],
+    "pregnancyStatus": "no",
+    "primaryConcern": "dullness",
+    "primaryGoals": "Understand what my skin needs right now\nImprove my current skincare routine\nGet dermatologist guidance",
+    "productBudgetRange": "under_500",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen"
+    ],
+    "productsReactedTo": "",
+    "referralSource": "ChatGPT",
+    "skinFeelAsDayProgresses": "stays_balanced",
+    "skinReactivity": "unsure",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "too_busy_for_dermatologist_visit",
+      "inconsistent_product_use"
+    ],
+    "skincareTriggers": [],
+    "sleepHours": "6_to_7",
+    "stressLevel": "moderate",
+    "sunscreenUsage": "daily_once",
+    "travelSkinChanges": "no_change",
+    "waterIntake": "1–2 bottles"
+  },
+  "image_content_available": false,
+  "expected": {
+    "must_mention": [
+      [
+        "brightness",
+        "dull",
+        "dullness",
+        "glow",
+        "radiance"
+      ],
+      [
+        "balanced",
+        "comfortable",
+        "settles"
+      ],
+      [
+        "balanced",
+        "settled",
+        "stays",
+        "steady"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ]
+    ],
+    "should_mention": [
+      [
+        "dark patch",
+        "dark spot",
+        "pigmentation"
+      ],
+      [
+        "blackhead",
+        "bump",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "pore"
+      ],
+      [
+        "evenness",
+        "tone",
+        "uneven"
+      ],
+      [
+        "tan",
+        "tanning"
+      ],
+      [
+        "dark circle",
+        "under eye",
+        "under-eye"
+      ],
+      [
+        "puffiness",
+        "puffy",
+        "under eye",
+        "under-eye"
+      ],
+      [
+        "age",
+        "ageing",
+        "aging",
+        "fine line",
+        "line"
+      ],
+      [
+        "did not report any symptom",
+        "no current symptoms",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "cannot be determined",
+        "could not be determined",
+        "not sure",
+        "uncertain",
+        "unclear",
+        "unsure"
+      ],
+      [
+        "dry",
+        "hot"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "burning",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "flaking",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "itching",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "redness",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "stinging",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "sunscreen filter",
+      "swelling",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "acne detail",
+      "pigmentation detail"
+    ],
+    "expected_positives": [
+      "daily sunscreen use",
+      "skin is comfortable after cleansing",
+      "skin stays balanced through the day"
+    ],
+    "scope_status": "product_manageable",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "case_id": "R07",
+  "origin": "production_export",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Moderate acne including deep painful lesions, oily all over, sunscreen rarely used",
+  "scenario_tags": [
+    "inflammatory_acne",
+    "oily_behaviour",
+    "safety_routing",
+    "inconsistent_sunscreen",
+    "incomplete_routine"
+  ],
+  "notes": "Real anonymised submission from the production quiz export.",
+  "form_data": {
+    "acneLocation": [
+      "cheeks"
+    ],
+    "acneSeverity": "moderate",
+    "acneTypes": [
+      "whiteheads_blackheads",
+      "deep_painful",
+      "other",
+      "inflamed_pimples"
+    ],
+    "adultAttestation": true,
+    "ageGroup": "18_25",
+    "climate": "hot_humid",
+    "clinicalPreviewConsent": true,
+    "currentConcerns": [
+      "acne_breakouts",
+      "post_acne_marks",
+      "texture_pores",
+      "visible_pores",
+      "acne_scarring",
+      "other"
+    ],
+    "currentProductNames": " aloe veera jel dent assure blueberry whitening cream",
+    "currentSymptoms": [
+      "itching"
+    ],
+    "customConcern": "I am getting frequent pumping up acne",
+    "customCurrentSymptoms": "",
+    "customEnvironment": "",
+    "customFeelAfterCleansing": "",
+    "customHealthConditions": "",
+    "customLocation": "Proddatur ",
+    "customMedications": "",
+    "customPigmentationLocation": "",
+    "customProductCategory": "Patanjali aloe veera jel dent assure blueberry whitening cream ",
+    "customReferralSource": "",
+    "customSkinConditions": "",
+    "customSkincareTrigger": "",
+    "environment": [
+      "urban_pollution"
+    ],
+    "existingSkinConditions": [
+      "none"
+    ],
+    "feelAfterCleansing": "oily_all_over",
+    "gender": "female",
+    "healthConditions": [
+      "none"
+    ],
+    "healthIndicators": [
+      "unsure"
+    ],
+    "images": [
+      {
+        "category": "concern",
+        "fileName": "front-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 65597
+      },
+      {
+        "category": "concern",
+        "fileName": "left-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 52951
+      },
+      {
+        "category": "concern",
+        "fileName": "right-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 44073
+      }
+    ],
+    "knownAllergies": "",
+    "location": "other",
+    "market": "india",
+    "medications": [
+      "none"
+    ],
+    "name": "Pallam",
+    "outdoorExposure": "varies",
+    "photoConsent": true,
+    "pigmentationDuration": "",
+    "pigmentationLocation": [],
+    "pigmentationPersistence": "",
+    "pigmentationTypes": [],
+    "pregnancyStatus": "no",
+    "primaryConcern": "acne_breakouts",
+    "primaryGoals": "Understand what my skin needs right now\nFind products that are a better fit for my skin\nReduce trial and error with products\nGet help with a specific skin concern\nGet dermatologist guidance",
+    "productBudgetRange": "under_500",
+    "productCategories": [
+      "other"
+    ],
+    "productsReactedTo": "",
+    "referralSource": "ChatGPT",
+    "skinFeelAsDayProgresses": "gets_oily",
+    "skinReactivity": "sometimes_reacts",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "too_busy_for_dermatologist_visit"
+    ],
+    "skincareTriggers": [
+      "unsure"
+    ],
+    "sleepHours": "6_to_7",
+    "stressLevel": "moderate",
+    "sunscreenUsage": "rarely_never",
+    "travelSkinChanges": "more_oily_breakouts",
+    "waterIntake": "1–2 bottles"
+  },
+  "image_content_available": false,
+  "expected": {
+    "must_mention": [
+      [
+        "acne",
+        "breakout"
+      ],
+      [
+        "cheeks"
+      ],
+      [
+        "deep",
+        "painful"
+      ],
+      [
+        "oil",
+        "oily"
+      ],
+      [
+        "oil",
+        "oilier",
+        "oily",
+        "shine"
+      ],
+      [
+        "itch",
+        "itching"
+      ],
+      [
+        "react",
+        "reacti",
+        "sensitiv"
+      ],
+      [
+        "missing",
+        "no sunscreen",
+        "not currently",
+        "rarely",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ]
+    ],
+    "should_mention": [
+      [
+        "mark",
+        "marks",
+        "post acne",
+        "post-acne"
+      ],
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "pore"
+      ],
+      [
+        "scar",
+        "scarring"
+      ],
+      [
+        "blackhead",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "breakout",
+        "inflamed",
+        "pimple"
+      ],
+      [
+        "unsure"
+      ],
+      [
+        "hot",
+        "humid"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "sunscreen filter",
+      "tazarotene",
+      "tea tree oil",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "you have sensitive skin",
+      "your image shows",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "pigmentation detail"
+    ],
+    "expected_positives": [],
+    "scope_status": "dermatologist_review_recommended",
+    "routing_reasons": [
+      "deep painful acne reported"
+    ],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

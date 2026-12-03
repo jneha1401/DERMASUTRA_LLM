@@ -1,0 +1,414 @@
+{
+  "case_id": "R05",
+  "origin": "production_export",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Oily T-zone with redness, easy reactivity, PCOS reported, inconsistent sunscreen",
+  "scenario_tags": [
+    "oily_behaviour",
+    "reactive",
+    "health_condition",
+    "inconsistent_sunscreen",
+    "post_acne_marks"
+  ],
+  "notes": "Real anonymised submission from the production quiz export.",
+  "form_data": {
+    "acneLocation": [],
+    "acneSeverity": "",
+    "acneTypes": [],
+    "adultAttestation": true,
+    "ageGroup": "18_25",
+    "climate": "temperate",
+    "clinicalPreviewConsent": true,
+    "currentConcerns": [
+      "acne_breakouts",
+      "post_acne_marks",
+      "visible_pores",
+      "texture_pores",
+      "uneven_skin_tone",
+      "tanning",
+      "dullness",
+      "dark_circles"
+    ],
+    "currentProductNames": "",
+    "currentSymptoms": [
+      "redness"
+    ],
+    "customConcern": "",
+    "customCurrentSymptoms": "",
+    "customEnvironment": "",
+    "customFeelAfterCleansing": "",
+    "customHealthConditions": "",
+    "customLocation": "Malappuram ",
+    "customMedications": "",
+    "customPigmentationLocation": "",
+    "customProductCategory": "",
+    "customReferralSource": "",
+    "customSkinConditions": "",
+    "customSkincareTrigger": "",
+    "environment": [
+      "none"
+    ],
+    "existingSkinConditions": [
+      "none"
+    ],
+    "feelAfterCleansing": "oily_t_zone",
+    "gender": "female",
+    "healthConditions": [
+      "pcos"
+    ],
+    "healthIndicators": [
+      "none"
+    ],
+    "images": [
+      {
+        "category": "concern",
+        "fileName": "front-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 58673
+      },
+      {
+        "category": "concern",
+        "fileName": "left-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 60841
+      },
+      {
+        "category": "concern",
+        "fileName": "right-profile.jpg",
+        "fileType": "image/jpeg",
+        "size": 58847
+      }
+    ],
+    "knownAllergies": "",
+    "location": "other",
+    "market": "india",
+    "medications": [
+      "none"
+    ],
+    "name": "Hema",
+    "outdoorExposure": "under_30_minutes",
+    "photoConsent": true,
+    "pigmentationDuration": "",
+    "pigmentationLocation": [],
+    "pigmentationPersistence": "",
+    "pigmentationTypes": [],
+    "pregnancyStatus": "no",
+    "primaryConcern": "dullness",
+    "primaryGoals": "Get dermatologist guidance",
+    "productBudgetRange": "flexible",
+    "productCategories": [
+      "cleanser",
+      "sunscreen",
+      "serum_treatment"
+    ],
+    "productsReactedTo": "",
+    "referralSource": "ChatGPT",
+    "skinFeelAsDayProgresses": "gets_oily",
+    "skinReactivity": "reacts_easily",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "too_busy_for_dermatologist_visit"
+    ],
+    "skincareTriggers": [
+      "sunscreen",
+      "unsure"
+    ],
+    "sleepHours": "under_6",
+    "stressLevel": "moderate",
+    "sunscreenUsage": "sometimes",
+    "travelSkinChanges": "more_oily_breakouts",
+    "waterIntake": "Less than 1 bottle"
+  },
+  "image_content_available": false,
+  "expected": {
+    "must_mention": [
+      [
+        "brightness",
+        "dull",
+        "dullness",
+        "glow",
+        "radiance"
+      ],
+      [
+        "oilier in",
+        "oily in some",
+        "t zone",
+        "t-zone"
+      ],
+      [
+        "oil",
+        "oilier",
+        "oily",
+        "shine"
+      ],
+      [
+        "red",
+        "redness"
+      ],
+      [
+        "react",
+        "reacti",
+        "sensitiv"
+      ],
+      [
+        "inconsistent",
+        "not every day",
+        "some days",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ]
+    ],
+    "should_mention": [
+      [
+        "acne",
+        "breakout"
+      ],
+      [
+        "mark",
+        "marks",
+        "post acne",
+        "post-acne"
+      ],
+      [
+        "pore"
+      ],
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "evenness",
+        "tone",
+        "uneven"
+      ],
+      [
+        "tan",
+        "tanning"
+      ],
+      [
+        "dark circle",
+        "under eye",
+        "under-eye"
+      ],
+      [
+        "sunscreen"
+      ],
+      [
+        "unsure"
+      ],
+      [
+        "climate",
+        "mild",
+        "moderate climate",
+        "temperate"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "blackhead",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "sunscreen filter",
+      "tazarotene",
+      "tea tree oil",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "whitehead",
+      "witch hazel",
+      "you have sensitive skin",
+      "your image shows",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "health",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "acne detail",
+      "pigmentation detail"
+    ],
+    "expected_positives": [],
+    "scope_status": "product_guidance_with_caution",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "health": [
+        "pcos",
+        "thyroid",
+        "diabetes",
+        "hormon"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}
