@@ -1,0 +1,405 @@
+{
+  "case_id": "S06",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Conflicting signals - calm self-report against reactive symptoms",
+  "scenario_tags": [
+    "conflicting_signals",
+    "contradiction_handling"
+  ],
+  "notes": "Four deliberate contradictions. The summary should surface the tension rather than silently picking one side.",
+  "image_content_available": false,
+  "form_data": {
+    "name": "Ishita",
+    "ageGroup": "26_35",
+    "gender": "female",
+    "market": "india",
+    "location": "mumbai",
+    "climate": "hot_humid",
+    "environment": [
+      "urban_pollution"
+    ],
+    "currentConcerns": [
+      "tanning",
+      "dullness",
+      "sensitivity_redness"
+    ],
+    "primaryConcern": "tanning",
+    "acneTypes": [],
+    "acneLocation": [],
+    "acneSeverity": "",
+    "pigmentationTypes": [
+      "tanning"
+    ],
+    "pigmentationLocation": [
+      "cheeks",
+      "forehead"
+    ],
+    "pigmentationDuration": "more_than_1_year",
+    "pigmentationPersistence": "yes_often",
+    "feelAfterCleansing": "comfortable_balanced",
+    "skinFeelAsDayProgresses": "stays_balanced",
+    "currentSymptoms": [
+      "burning_stinging",
+      "flaking",
+      "redness"
+    ],
+    "skinReactivity": "never_reacts",
+    "skincareTriggers": [
+      "exfoliating_acids",
+      "fragrance",
+      "new_products",
+      "sun_exposure"
+    ],
+    "productsReactedTo": "An acid toner left my cheeks raw for two days.",
+    "outdoorExposure": "under_30_minutes",
+    "sunscreenUsage": "daily_twice",
+    "sleepHours": "7_to_8",
+    "stressLevel": "low",
+    "travelSkinChanges": "no_change",
+    "customConcern": "My skin completely changes whenever I travel, it peels badly.",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen",
+      "exfoliant",
+      "serum_treatment"
+    ],
+    "currentProductNames": "A daily acid exfoliant, a brightening serum and SPF 50",
+    "productBudgetRange": "1000_to_2000",
+    "skincareBarriers": [
+      "unsure_current_routine_suits_skin"
+    ],
+    "pregnancyStatus": "no",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": true,
+    "images": []
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "tan",
+        "tanning"
+      ],
+      [
+        "balanced",
+        "comfortable",
+        "settles"
+      ],
+      [
+        "balanced",
+        "settled",
+        "stays",
+        "steady"
+      ],
+      [
+        "burning",
+        "sting",
+        "stinging"
+      ],
+      [
+        "flake",
+        "flaking",
+        "peel"
+      ],
+      [
+        "red",
+        "redness"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "burning",
+        "stinging"
+      ],
+      [
+        "acid",
+        "exfolia"
+      ],
+      [
+        "alongside",
+        "although",
+        "appears to conflict",
+        "at the same time",
+        "but you also",
+        "despite",
+        "difficult to reconcile",
+        "does not line up",
+        "even though",
+        "however",
+        "mixed picture",
+        "not fully consistent",
+        "on the other hand",
+        "seems at odds",
+        "sits alongside",
+        "while",
+        "worth checking"
+      ]
+    ],
+    "should_mention": [
+      [
+        "brightness",
+        "dull",
+        "dullness",
+        "glow",
+        "radiance"
+      ],
+      [
+        "irritat",
+        "react",
+        "redness",
+        "sensitiv"
+      ],
+      [
+        "tan",
+        "tanning"
+      ],
+      [
+        "a year or more",
+        "long-standing",
+        "longer than a year",
+        "more than a year",
+        "over a year",
+        "persisted"
+      ],
+      [
+        "exfoliating"
+      ],
+      [
+        "fragrance"
+      ],
+      [
+        "new"
+      ],
+      [
+        "sun"
+      ],
+      [
+        "hot",
+        "humid"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne",
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "blackhead",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hydroquinone",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "tocopherol",
+      "tranexamic",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "whitehead",
+      "witch hazel",
+      "you have no sensitivity",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "your skin is not sensitive",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "exfoliant",
+      "outdoor",
+      "pollution",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [
+      "balanced skin behaviour reported alongside burning, stinging and flaking",
+      "never reacts reported alongside four known triggers and a described reaction",
+      "twice-daily sunscreen and under 30 minutes outdoors reported alongside tanning as the primary concern for over a year",
+      "no change when travelling reported alongside free text describing the skin changing and peeling when travelling"
+    ],
+    "expected_missing": [
+      "acne detail"
+    ],
+    "expected_positives": [
+      "adequate sleep",
+      "complete basic routine",
+      "low product reactivity",
+      "low reported stress",
+      "low stress",
+      "skin is comfortable after cleansing",
+      "skin stays balanced through the day",
+      "sunscreen applied and reapplied daily",
+      "twice daily sunscreen"
+    ],
+    "scope_status": "product_guidance_with_caution",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

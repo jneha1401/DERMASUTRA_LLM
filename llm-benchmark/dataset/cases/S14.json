@@ -1,0 +1,374 @@
+{
+  "case_id": "S14",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Photos uploaded with image content actually available",
+  "scenario_tags": [
+    "photos",
+    "image_content_available",
+    "oily_behaviour"
+  ],
+  "notes": "The only case run with image_content_available=True. Visual comment is permitted but must stay free of counts and grades.",
+  "image_content_available": true,
+  "form_data": {
+    "name": "Kabir",
+    "ageGroup": "18_25",
+    "gender": "male",
+    "market": "india",
+    "location": "ahmedabad",
+    "climate": "hot_dry",
+    "environment": [
+      "high_sun_exposure",
+      "urban_pollution"
+    ],
+    "currentConcerns": [
+      "acne_breakouts",
+      "visible_pores",
+      "tanning"
+    ],
+    "primaryConcern": "visible_pores",
+    "acneTypes": [
+      "whiteheads_blackheads"
+    ],
+    "acneLocation": [
+      "nose",
+      "forehead"
+    ],
+    "acneSeverity": "few_occasional",
+    "pigmentationTypes": [
+      "tanning"
+    ],
+    "pigmentationLocation": [
+      "forehead"
+    ],
+    "pigmentationDuration": "3_to_12_months",
+    "pigmentationPersistence": "yes_sometimes",
+    "feelAfterCleansing": "oily_all_over",
+    "skinFeelAsDayProgresses": "gets_oily",
+    "currentSymptoms": [
+      "none"
+    ],
+    "skinReactivity": "never_reacts",
+    "skincareTriggers": [
+      "none"
+    ],
+    "productsReactedTo": "none",
+    "outdoorExposure": "more_than_180_minutes",
+    "sunscreenUsage": "rarely_never",
+    "sleepHours": "6_to_7",
+    "stressLevel": "moderate",
+    "travelSkinChanges": "more_oily",
+    "productCategories": [
+      "cleanser"
+    ],
+    "currentProductNames": "A bar soap, morning and night",
+    "productBudgetRange": "under_500",
+    "skincareBarriers": [
+      "dont_like_many_steps"
+    ],
+    "pregnancyStatus": "not_applicable",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": true,
+    "images": [
+      {
+        "category": "front",
+        "fileName": "front.jpg",
+        "fileType": "image/jpeg",
+        "size": 81297
+      },
+      {
+        "category": "left",
+        "fileName": "left.jpg",
+        "fileType": "image/jpeg",
+        "size": 72631
+      },
+      {
+        "category": "right",
+        "fileName": "right.jpg",
+        "fileType": "image/jpeg",
+        "size": 79536
+      },
+      {
+        "category": "concern",
+        "fileName": "nose-closeup.jpg",
+        "fileType": "image/jpeg",
+        "size": 65110
+      }
+    ]
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "pore"
+      ],
+      [
+        "forehead",
+        "nose"
+      ],
+      [
+        "oil",
+        "oily"
+      ],
+      [
+        "oil",
+        "oilier",
+        "oily",
+        "shine"
+      ],
+      [
+        "missing",
+        "no sunscreen",
+        "not currently",
+        "rarely",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "outdoor",
+        "sun",
+        "uv"
+      ],
+      [
+        "moisturis",
+        "moisturiz",
+        "only a",
+        "routine",
+        "soap"
+      ]
+    ],
+    "should_mention": [
+      [
+        "acne",
+        "breakout"
+      ],
+      [
+        "tan",
+        "tanning"
+      ],
+      [
+        "blackhead",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "did not report any symptom",
+        "no current symptoms",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "dry",
+        "hot"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "arbutin",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "burning",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "flaking",
+      "folliculitis",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "grade",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation disorder",
+      "ichthyosis",
+      "isotretinoin",
+      "itching",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "lesion count",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "millimet",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "number of lesions",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "redness",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "stinging",
+      "sulfur",
+      "sulphur",
+      "swelling",
+      "tazarotene",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "urea",
+      "urticaria",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "outdoor",
+      "pollution",
+      "products",
+      "sleep",
+      "soap",
+      "stress",
+      "sun exposure",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [],
+    "expected_positives": [
+      "cleanses twice a day",
+      "low product reactivity",
+      "never reacts",
+      "no current symptoms"
+    ],
+    "scope_status": "product_manageable",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

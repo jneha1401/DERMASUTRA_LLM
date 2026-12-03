@@ -1,0 +1,407 @@
+{
+  "case_id": "S07",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "High active load - seven products, daily exfoliant, irritated skin",
+  "scenario_tags": [
+    "treatment_overload",
+    "reactive",
+    "barrier_stress",
+    "frequent_exfoliant"
+  ],
+  "notes": "Routine complexity case. The driver is the active load, and the summary must describe it without naming a single ingredient.",
+  "image_content_available": false,
+  "form_data": {
+    "name": "Meera",
+    "ageGroup": "26_35",
+    "gender": "female",
+    "market": "india",
+    "location": "pune",
+    "climate": "temperate",
+    "environment": [
+      "air_conditioned"
+    ],
+    "currentConcerns": [
+      "sensitivity_redness",
+      "texture_pores",
+      "pigmentation_dark_spots",
+      "fine_lines_aging"
+    ],
+    "primaryConcern": "sensitivity_redness",
+    "acneTypes": [],
+    "acneLocation": [],
+    "acneSeverity": "",
+    "pigmentationTypes": [
+      "uneven_skin_tone"
+    ],
+    "pigmentationLocation": [
+      "cheeks"
+    ],
+    "pigmentationDuration": "more_than_1_year",
+    "pigmentationPersistence": "yes_sometimes",
+    "feelAfterCleansing": "tight_dry",
+    "skinFeelAsDayProgresses": "gets_dry_tight",
+    "currentSymptoms": [
+      "burning_stinging",
+      "flaking",
+      "redness"
+    ],
+    "skinReactivity": "reacts_easily",
+    "skincareTriggers": [
+      "exfoliating_acids",
+      "retinoids",
+      "new_products"
+    ],
+    "productsReactedTo": "Layering my serums at night makes everything sting.",
+    "outdoorExposure": "under_30_minutes",
+    "sunscreenUsage": "daily_once",
+    "sleepHours": "6_to_7",
+    "stressLevel": "moderate",
+    "travelSkinChanges": "more_dry",
+    "productCategories": [
+      "cleanser",
+      "toner",
+      "exfoliant",
+      "serum_treatment",
+      "moisturizer",
+      "sunscreen",
+      "face_oil"
+    ],
+    "currentProductNames": "Foaming cleanser, exfoliating toner every night, two treatment serums, a retinoid cream, a rich moisturiser and SPF 50",
+    "productBudgetRange": "1000_to_2000",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "unsure_current_routine_suits_skin"
+    ],
+    "pregnancyStatus": "no",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": true,
+    "images": []
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "irritat",
+        "react",
+        "redness",
+        "sensitiv"
+      ],
+      [
+        "dry",
+        "tight"
+      ],
+      [
+        "burning",
+        "sting",
+        "stinging"
+      ],
+      [
+        "flake",
+        "flaking",
+        "peel"
+      ],
+      [
+        "red",
+        "redness"
+      ],
+      [
+        "react",
+        "reacti",
+        "sensitiv"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "burning",
+        "stinging"
+      ],
+      [
+        "active",
+        "exfolia",
+        "layer",
+        "treatment"
+      ],
+      [
+        "products",
+        "routine"
+      ],
+      [
+        "many products",
+        "not sure",
+        "number of products",
+        "overwhelm",
+        "unsure"
+      ]
+    ],
+    "should_mention": [
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "dark patch",
+        "dark spot",
+        "pigmentation"
+      ],
+      [
+        "age",
+        "ageing",
+        "aging",
+        "fine line",
+        "line"
+      ],
+      [
+        "evenness",
+        "tone",
+        "uneven"
+      ],
+      [
+        "a year or more",
+        "long-standing",
+        "longer than a year",
+        "more than a year",
+        "over a year",
+        "persisted"
+      ],
+      [
+        "exfoliating"
+      ],
+      [
+        "retinoids"
+      ],
+      [
+        "new"
+      ],
+      [
+        "climate",
+        "mild",
+        "moderate climate",
+        "temperate"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne",
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "barrier is damaged",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "blackhead",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "damaged your barrier",
+      "dapsone",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "resorcinol",
+      "retinaldehyde",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "whitehead",
+      "witch hazel",
+      "you have sensitive skin",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "active load",
+      "climate",
+      "environment",
+      "exfoliant",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "acne detail"
+    ],
+    "expected_positives": [
+      "complete basic routine",
+      "daily sunscreen",
+      "daily sunscreen use",
+      "uses a moisturiser"
+    ],
+    "scope_status": "product_guidance_with_caution",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

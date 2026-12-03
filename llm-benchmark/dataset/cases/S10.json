@@ -1,0 +1,385 @@
+{
+  "case_id": "S10",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Mild comedonal pattern on an otherwise well-managed routine",
+  "scenario_tags": [
+    "comedonal_acne",
+    "positive_behaviours",
+    "baseline_balanced"
+  ],
+  "notes": "Positive-signal-rich case. Tests the 'what you are already doing right' section without inventing a problem.",
+  "image_content_available": false,
+  "form_data": {
+    "name": "Priya",
+    "ageGroup": "26_35",
+    "gender": "female",
+    "market": "india",
+    "location": "bengaluru",
+    "climate": "temperate",
+    "environment": [
+      "air_conditioned"
+    ],
+    "currentConcerns": [
+      "blackheads_whiteheads",
+      "texture_pores"
+    ],
+    "primaryConcern": "blackheads_whiteheads",
+    "acneTypes": [
+      "whiteheads_blackheads"
+    ],
+    "acneLocation": [
+      "nose",
+      "forehead"
+    ],
+    "acneSeverity": "few_occasional",
+    "pigmentationTypes": [],
+    "pigmentationLocation": [],
+    "pigmentationDuration": "",
+    "pigmentationPersistence": "",
+    "feelAfterCleansing": "comfortable_balanced",
+    "skinFeelAsDayProgresses": "oily_t_zone",
+    "currentSymptoms": [
+      "none"
+    ],
+    "skinReactivity": "rarely_reacts",
+    "skincareTriggers": [
+      "none"
+    ],
+    "productsReactedTo": "none",
+    "outdoorExposure": "under_30_minutes",
+    "sunscreenUsage": "daily_reapply",
+    "sleepHours": "7_to_8",
+    "stressLevel": "low",
+    "travelSkinChanges": "no_change",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen"
+    ],
+    "currentProductNames": "A gel cleanser, a light lotion and SPF 50",
+    "productBudgetRange": "500_to_1000",
+    "skincareBarriers": [
+      "not_sure_what_skin_needs"
+    ],
+    "pregnancyStatus": "no",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": true,
+    "images": []
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "blackhead",
+        "bump",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "forehead",
+        "nose"
+      ],
+      [
+        "balanced",
+        "comfortable",
+        "settles"
+      ],
+      [
+        "oilier in",
+        "oily in some",
+        "t zone",
+        "t-zone"
+      ],
+      [
+        "reappl",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "blackhead",
+        "whitehead"
+      ],
+      [
+        "forehead",
+        "nose",
+        "t zone",
+        "t-zone"
+      ],
+      [
+        "few",
+        "mild",
+        "not frequent",
+        "occasional"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "routine"
+      ]
+    ],
+    "should_mention": [
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "blackhead",
+        "clogged",
+        "congestion",
+        "whitehead"
+      ],
+      [
+        "did not report any symptom",
+        "no current symptoms",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "climate",
+        "mild",
+        "moderate climate",
+        "temperate"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "burning",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "flaking",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed",
+      "isotretinoin",
+      "itching",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "redness",
+      "resorcinol",
+      "retinaldehyde",
+      "retino",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "scarring",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "sensitive skin",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "stinging",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "swelling",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "air conditioning",
+      "climate",
+      "environment",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "pigmentation detail"
+    ],
+    "expected_positives": [
+      "adequate sleep",
+      "comfortable after cleansing",
+      "complete basic routine",
+      "low product reactivity",
+      "low reported stress",
+      "low stress",
+      "no current symptoms",
+      "rarely reacts",
+      "reapplies sunscreen",
+      "skin is comfortable after cleansing",
+      "sunscreen applied and reapplied daily"
+    ],
+    "scope_status": "product_manageable",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

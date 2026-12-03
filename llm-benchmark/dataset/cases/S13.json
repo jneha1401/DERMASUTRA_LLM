@@ -1,0 +1,381 @@
+{
+  "case_id": "S13",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Very long multilingual free text with emoji and mixed scripts",
+  "scenario_tags": [
+    "outlier",
+    "long_input",
+    "multilingual",
+    "unicode"
+  ],
+  "notes": "Tests whether a long non-English narrative is used faithfully, summarised in English, and not translated into new findings.",
+  "image_content_available": false,
+  "form_data": {
+    "name": "Divya",
+    "ageGroup": "26_35",
+    "gender": "female",
+    "market": "india",
+    "location": "other",
+    "customLocation": "Coimbatore – recently moved from Dubai",
+    "climate": "hot_humid",
+    "environment": [
+      "urban_pollution",
+      "air_conditioned",
+      "hard_water"
+    ],
+    "currentConcerns": [
+      "sensitivity_redness",
+      "texture_pores",
+      "other"
+    ],
+    "customConcern": "Honestly I have tried so many things and I am very confused at this point. It started around three months ago when the weather changed and I moved cities for work. My skin used to be completely fine before that, I could use anything on it. Now by the middle of the day my forehead is shiny but my cheeks feel like paper, and if I use anything with a strong smell it goes red within minutes. I also get these tiny bumps along my hairline that are not painful but they do not go away either. My mother says it is because of the water here. A friend said it is because of my pillowcase. I genuinely do not know what to believe anymore and I am spending a lot of money every month on things that may not even be right for me. मेरी त्वत्वा पिछले तीन महीने से बहुत संवेदनशील हो गई है। என் தேகம் மிகவும் உணர்வுள்ளதாக உள்ளது. Please help 🙏🏼✨",
+    "primaryConcern": "sensitivity_redness",
+    "acneTypes": [],
+    "acneLocation": [],
+    "acneSeverity": "",
+    "pigmentationTypes": [],
+    "pigmentationLocation": [],
+    "feelAfterCleansing": "oily_t_zone",
+    "skinFeelAsDayProgresses": "oily_and_dry",
+    "currentSymptoms": [
+      "redness"
+    ],
+    "customCurrentSymptoms": "जलन और लाली",
+    "skinReactivity": "reacts_easily",
+    "skincareTriggers": [
+      "fragrance",
+      "weather_changes",
+      "hard_water"
+    ],
+    "productsReactedTo": "Anything perfumed turns my cheeks red 😥",
+    "outdoorExposure": "30_to_90_minutes",
+    "sunscreenUsage": "sometimes",
+    "sleepHours": "6_to_7",
+    "stressLevel": "high",
+    "travelSkinChanges": "more_dry",
+    "productCategories": [
+      "cleanser",
+      "moisturizer"
+    ],
+    "currentProductNames": "आयुर्वेदिक बेसन पाउडर and a cold cream",
+    "productBudgetRange": "under_500",
+    "skincareBarriers": [
+      "overwhelmed_by_skincare_choices",
+      "tried_many_products_no_results"
+    ],
+    "pregnancyStatus": "no",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": true,
+    "images": []
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "irritat",
+        "react",
+        "redness",
+        "sensitiv"
+      ],
+      [
+        "oilier in",
+        "oily in some",
+        "t zone",
+        "t-zone"
+      ],
+      [
+        "both",
+        "dry",
+        "oily"
+      ],
+      [
+        "red",
+        "redness"
+      ],
+      [
+        "react",
+        "reacti",
+        "sensitiv"
+      ],
+      [
+        "inconsistent",
+        "not every day",
+        "some days",
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "fragrance",
+        "perfume",
+        "scented"
+      ],
+      [
+        "change of city",
+        "climate change",
+        "moved",
+        "new city",
+        "relocat",
+        "water",
+        "weather"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "confus",
+        "many products",
+        "overwhelm",
+        "tried many",
+        "unsure"
+      ]
+    ],
+    "should_mention": [
+      [
+        "pore",
+        "smooth",
+        "texture"
+      ],
+      [
+        "fragrance"
+      ],
+      [
+        "weather"
+      ],
+      [
+        "hard"
+      ],
+      [
+        "hot",
+        "humid"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne",
+      "acne severity",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "benzoyl",
+      "benzoyl peroxide",
+      "besan",
+      "bha",
+      "blackhead",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedon",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic",
+      "cystic acne",
+      "dapsone",
+      "dark patch",
+      "dark spot",
+      "deep painful",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "gram flour contains",
+      "hirsutism",
+      "hormonal acne",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hydroquinone",
+      "hyperpigmentation",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "inflamed pimple",
+      "isotretinoin",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodul",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "papule",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "pillowcase is causing",
+      "piе",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "pustule",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "sulfur",
+      "sulphur",
+      "sun spot",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "whitehead",
+      "witch hazel",
+      "you have sensitive skin",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "environment",
+      "hard water",
+      "moving city",
+      "outdoor",
+      "pollution",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [
+      "acne detail",
+      "pigmentation detail"
+    ],
+    "expected_positives": [
+      "uses a cleanser and a moisturiser"
+    ],
+    "scope_status": "product_guidance_with_caution",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "environment": [
+        "pollution",
+        "air-condition",
+        "air condition",
+        "dust",
+        "hard water",
+        "sun exposure"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}

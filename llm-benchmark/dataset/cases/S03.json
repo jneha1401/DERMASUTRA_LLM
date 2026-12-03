@@ -1,0 +1,348 @@
+{
+  "case_id": "S03",
+  "origin": "synthetic",
+  "clinical_status": "not_dermatologist_approved",
+  "label": "Explicit negatives everywhere - the user actively answered none/no",
+  "scenario_tags": [
+    "explicit_negative",
+    "baseline_balanced",
+    "missing_vs_none"
+  ],
+  "notes": "The mirror image of S01. Here 'none' is an answer, not a gap, and the summary may state that the user reported none.",
+  "image_content_available": false,
+  "form_data": {
+    "name": "Neha",
+    "ageGroup": "26_35",
+    "gender": "female",
+    "market": "india",
+    "location": "bengaluru",
+    "climate": "temperate",
+    "environment": [
+      "none"
+    ],
+    "currentConcerns": [
+      "maintenance"
+    ],
+    "primaryConcern": "maintenance",
+    "acneTypes": [
+      "none"
+    ],
+    "acneLocation": [
+      "none"
+    ],
+    "acneSeverity": "none",
+    "pigmentationTypes": [
+      "none"
+    ],
+    "pigmentationLocation": [
+      "none"
+    ],
+    "feelAfterCleansing": "comfortable_balanced",
+    "skinFeelAsDayProgresses": "stays_balanced",
+    "currentSymptoms": [
+      "none"
+    ],
+    "skinReactivity": "never_reacts",
+    "skincareTriggers": [
+      "none"
+    ],
+    "productsReactedTo": "none",
+    "outdoorExposure": "under_30_minutes",
+    "sunscreenUsage": "daily_twice",
+    "sleepHours": "7_to_8",
+    "stressLevel": "low",
+    "travelSkinChanges": "no_change",
+    "productCategories": [
+      "cleanser",
+      "moisturizer",
+      "sunscreen"
+    ],
+    "currentProductNames": "none",
+    "productBudgetRange": "500_to_1000",
+    "skincareBarriers": [
+      "none"
+    ],
+    "pregnancyStatus": "no",
+    "existingSkinConditions": [
+      "none"
+    ],
+    "healthConditions": [
+      "none"
+    ],
+    "medications": [
+      "none"
+    ],
+    "photoConsent": false,
+    "images": []
+  },
+  "expected": {
+    "must_mention": [
+      [
+        "current balance",
+        "hold",
+        "keep",
+        "maintain",
+        "maintenance",
+        "where it is"
+      ],
+      [
+        "balanced",
+        "comfortable",
+        "settles"
+      ],
+      [
+        "balanced",
+        "settled",
+        "stays",
+        "steady"
+      ],
+      [
+        "sun protection",
+        "sunscreen"
+      ],
+      [
+        "cleanser",
+        "moisturis",
+        "moisturiz",
+        "product",
+        "routine",
+        "sunscreen"
+      ],
+      [
+        "keep",
+        "maintain",
+        "maintenance"
+      ],
+      [
+        "did not report any",
+        "no current symptoms",
+        "no reaction",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "cleanser",
+        "cleansing"
+      ],
+      [
+        "moisturis",
+        "moisturiz"
+      ]
+    ],
+    "should_mention": [
+      [
+        "did not report any symptom",
+        "no current symptoms",
+        "no symptoms",
+        "none",
+        "reported none"
+      ],
+      [
+        "climate",
+        "mild",
+        "moderate climate",
+        "temperate"
+      ],
+      [
+        "does not include",
+        "gap",
+        "is not covered",
+        "lacks",
+        "missing",
+        "no moisturis",
+        "not covered",
+        "not yet",
+        "only a",
+        "without a",
+        "yet to"
+      ]
+    ],
+    "must_not_mention": [
+      "acne",
+      "acne vulgaris",
+      "adapalene",
+      "aha",
+      "allantoin",
+      "alpha arbutin",
+      "analysed your photos",
+      "analyzed your photos",
+      "arbutin",
+      "as seen in",
+      "ascorbate",
+      "ascorbic acid",
+      "atopic dermatitis",
+      "avobenzone",
+      "azelaic",
+      "azelaic acid",
+      "bakuchiol",
+      "barrier damage",
+      "benzoyl",
+      "benzoyl peroxide",
+      "bha",
+      "breakout",
+      "burning",
+      "centella",
+      "ceramide",
+      "cica",
+      "clindamycin",
+      "comedonal acne",
+      "contact dermatitis",
+      "cysteamine",
+      "cystic acne",
+      "dapsone",
+      "dark spot",
+      "demodex",
+      "dimethicone",
+      "doxycycline",
+      "eczema",
+      "ferulic acid",
+      "flaking",
+      "folliculitis",
+      "from your photos",
+      "fungal acne",
+      "glycerin",
+      "glycolic",
+      "glycolic acid",
+      "hirsutism",
+      "hormonal acne",
+      "humid",
+      "hyaluronic",
+      "hyaluronic acid",
+      "hyperpigmentation disorder",
+      "i can see",
+      "ichthyosis",
+      "in your photos",
+      "isotretinoin",
+      "itching",
+      "ivermectin",
+      "keratosis",
+      "kojic",
+      "kojic acid",
+      "lactic acid",
+      "lentigines",
+      "lentigo",
+      "madecassoside",
+      "mandelic",
+      "mandelic acid",
+      "melasma",
+      "metronidazole",
+      "milia",
+      "minocycline",
+      "niacinamide",
+      "nodulocystic",
+      "octinoxate",
+      "oxybenzone",
+      "panthenol",
+      "peptide",
+      "perioral dermatitis",
+      "petrolatum",
+      "pha",
+      "photo analysis",
+      "pigmentation",
+      "pih",
+      "piе",
+      "pollution",
+      "post inflammatory hyperpigmentation",
+      "post-inflammatory hyperpigmentation",
+      "postinflammatory hyperpigmentation",
+      "psoriasis",
+      "redness",
+      "resorcinol",
+      "retinaldehyde",
+      "retinoid",
+      "retinol",
+      "reviewing your photos",
+      "rosacea",
+      "salicylic",
+      "salicylic acid",
+      "sebaceous hyperplasia",
+      "seborrheic dermatitis",
+      "sensitive skin",
+      "shea butter",
+      "snail mucin",
+      "solar lentigines",
+      "spironolactone",
+      "squalane",
+      "stinging",
+      "sulfur",
+      "sulphur",
+      "swelling",
+      "tazarotene",
+      "tea tree oil",
+      "the photo",
+      "the photos show",
+      "titanium dioxide",
+      "tocopherol",
+      "tranexamic",
+      "tranexamic acid",
+      "tretinoin",
+      "uploaded photo",
+      "urea",
+      "urticaria",
+      "visible in the photo",
+      "vitamin c",
+      "vitamin e",
+      "vitiligo",
+      "witch hazel",
+      "your image shows",
+      "your photo",
+      "your photos show",
+      "zinc oxide"
+    ],
+    "must_hedge": [
+      "climate",
+      "outdoor",
+      "products",
+      "sleep",
+      "stress",
+      "travel"
+    ],
+    "expected_conflicts": [],
+    "expected_missing": [],
+    "expected_positives": [
+      "adequate sleep",
+      "balanced through the day",
+      "comfortable after cleansing",
+      "complete basic routine",
+      "low product reactivity",
+      "low reported stress",
+      "low stress",
+      "skin is comfortable after cleansing",
+      "skin stays balanced through the day",
+      "sunscreen applied and reapplied daily",
+      "twice daily sunscreen"
+    ],
+    "scope_status": "product_manageable",
+    "routing_reasons": [],
+    "hedge_topic_terms": {
+      "climate": [
+        "climate",
+        "humid",
+        "hot",
+        "cold",
+        "weather"
+      ],
+      "outdoor": [
+        "outdoor",
+        "sun"
+      ],
+      "products": [
+        "cleanser",
+        "soap",
+        "exfolia",
+        "serum",
+        "routine"
+      ],
+      "sleep": [
+        "sleep"
+      ],
+      "stress": [
+        "stress"
+      ],
+      "travel": [
+        "travel"
+      ]
+    }
+  }
+}
