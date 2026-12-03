@@ -1,0 +1,16 @@
+# Benchmark harness only. The Lambda's own requirements are one level up in
+# Dermasutra_internal_dashboard_backend-main/.
+#
+# Pinned to what the committed results in results/ were produced with, because
+# a provider SDK that changes its defaults - a different thinking default, a
+# different retry policy - changes the numbers without changing this repo.
+
+google-genai==2.20.0      # the three hosted Google models and the judge
+PyYAML==6.0.3             # config/models.yaml
+requests==2.34.2          # Ollama, and the OpenAI-compatible adapters
+reportlab==4.2.5          # docs/make_project_report.py and make_progress_report.py
+
+# Optional. The pre-commit credential scan uses pypdf to read text out of a
+# staged PDF; without it the hook still runs and still checks everything else,
+# and says so rather than reporting a PDF as clean.
+pypdf==5.1.0

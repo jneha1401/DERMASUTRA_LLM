@@ -1,0 +1,22 @@
+# Line endings and binary safety.
+#
+# This machine has core.autocrlf=true, which rewrites LF to CRLF on checkout.
+# For source that is harmless noise; for a PDF it is corruption. Committing
+# docs/project-report.pdf without this file produced a checked-out copy 118
+# bytes larger than the original, reporting "incorrect startxref pointer" -
+# recoverable by a lenient reader, rejected by a strict one. Anyone cloning
+# the repository would have got the broken copy.
+#
+# So: normalise text to LF in the repository, and keep binaries untouched.
+
+* text=auto eol=lf
+
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.zip   binary
+*.woff  binary
+*.woff2 binary

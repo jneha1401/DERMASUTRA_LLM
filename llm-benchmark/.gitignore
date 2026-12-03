@@ -1,0 +1,77 @@
+# Credentials. Never commit.
+# .env.* also matches .env.example, which IS meant to be committed - it is the
+# only record of which variables the code reads - so it is negated explicitly.
+# Order matters: the negation must come after the pattern it undoes.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated page bundle is committed on purpose; node_modules is not.
+node_modules/
+
+# Editor config, not part of the deliverable. Per-machine agent and tool
+# directories are ignored locally in .git/info/exclude instead, which is not
+# committed - a local tool's name has no business in a shared ignore file.
+.vscode/
+*.code-workspace
+
+# ---------------------------------------------------------------------------
+# Credential-shaped files. Added after an API key reached a public repository
+# inside a Word document in a folder called "api keys" - the leak was not a
+# stray .env, it was a document nobody thought of as a secret.
+#
+# These are patterns, not a list of known-bad names, because the next one will
+# have a different name. Note what .gitignore cannot do: it does not untrack a
+# file already committed, and `git add -f` overrides it. It stops the accident,
+# not a decision.
+# ---------------------------------------------------------------------------
+
+# Any folder whose name says what is in it.
+**/api?keys/
+**/api-keys/
+**/api_keys/
+**/apikeys/
+**/credentials/
+**/secrets/
+
+# Documents and sheets are where keys actually get pasted.
+**/*api*key*.docx
+**/*api*key*.doc
+**/*api*key*.xlsx
+**/*api*key*.txt
+**/*api*key*.md
+**/*secret*.docx
+**/*credential*.docx
+
+# Office lock/owner files. No key in them, but they carry the editing user's
+# name and have no business in a repository.
+~$*
+.~lock.*#
+
+# Keys, certificates, tokens.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+*service-account*.json
+*client?secret*.json
+.netrc
+.npmrc
+
+# Every .env shape, not just .env. The negation for .env.example is above and
+# stays - it is the only record of which variables the code reads.
+.env.local
+.env.*.local
+*.env
+env.sh
+secrets.yaml
+secrets.yml
+secrets.json
