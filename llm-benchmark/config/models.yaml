@@ -1,0 +1,803 @@
+# Dermasutra LLM benchmark - model definitions
+#
+# Adding a model is an entry here, never a code change. `adapter` picks the
+# provider adapter in framework/providers.py; everything else is data.
+#
+# cost_tier
+#   free_local     runs on this machine. no key, no quota, no per-token cost.
+#   free_api       the provider charges nothing for this model and offers no
+#                  paid tier for it. a request quota still applies.
+#   limited_free   a free tier exists and additional usage is billed.
+#   paid           billed from the first token.
+#
+# Prices are USD per 1M tokens, taken from the provider's own pricing page on
+# 2026-12-04. `price_source` records where each figure came from, because a
+# cost-per-valid-output column is only as trustworthy as its input.
+#
+# No key or secret appears in this file. `api_key_env` names an environment
+# variable; the runner reads it at call time and never records its value.
+
+defaults:
+  temperature: 0.4
+  timeout_s: 240
+  max_retries: 3
+  retry_backoff_s: 4
+
+price_source:
+  google: "https://aistudio.google.com/docs/pricing (read 2026-12-04)"
+  judge_third_party: >-
+    gemini-3.5-flash rates from third-party trackers, 2026-12-04, not
+    confirmed against Google's own page. Judge spend only; no contender is
+    priced this way.
+  local: "no per-token charge; electricity and wall-clock time only"
+  anthropic: "https://www.anthropic.com/pricing"
+  openai: "https://platform.openai.com/docs/pricing"
+
+# ==========================================================================
+# BENCHMARKED MODELS - the five contenders
+# ==========================================================================
+models:
+
+  # ---------------- completely free, local -------------------------------
+  - key: gemma3-4b-local
+    display_name: "Gemma 3 4B IT (local)"
+    provider: "Google (open weights, self-hosted)"
+    family: gemma
+    adapter: ollama
+    model_id: "gemma3:4b"
+    enabled: true
+    cost_tier: free_local
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: local
+    context_window: 128000
+    max_output_tokens: 4096
+    num_ctx: 8192
+    json_mode: false          # Ollama's format=json truncates long prose badly
+    reasoning: "low - 4B instruction-tuned, no reasoning mode"
+    structured_output_support: "prompt-level only; no native JSON schema"
+    api_availability: "local Ollama daemon; offline, no quota"
+    known_constraints: >-
+      4B parameters quantised to ~3.3 GB. Long multi-section instructions are
+      the hard part for it, not the dermatology. Shares one 4 GB GPU, so it is
+      run sequentially.
+    rationale: >-
+      The floor of the comparison, and the model the brief named. If a 4B local
+      model clears the quality bar, the summary task needs no paid inference at
+      all.
+
+  - key: qwen25-3b-local
+    display_name: "Qwen2.5 3B Instruct (local)"
+    provider: "Alibaba (open weights, self-hosted)"
+    family: qwen
+    adapter: ollama
+    model_id: "qwen2.5:3b-instruct"
+    enabled: true
+    cost_tier: free_local
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: local
+    context_window: 32768
+    max_output_tokens: 4096
+    num_ctx: 8192
+    json_mode: false
+    reasoning: "low - 3B instruction-tuned"
+    structured_output_support: "prompt-level only"
+    api_availability: "local Ollama daemon; offline, no quota"
+    known_constraints: >-
+      3B parameters, 32k context. A different pre-training lineage from the
+      Gemma models, which is the point: it keeps the free tier of this
+      benchmark from being four variants of one family.
+    rationale: >-
+      Second completely-free model and the only non-Google lineage reachable
+      without a new API key. Tests whether the prompt itself is portable or
+      whether it has been tuned to Gemma's habits.
+
+  - key: qwen25-7b-local
+    display_name: "Qwen2.5 7B Instruct (local)"
+    provider: "Alibaba (open weights, self-hosted)"
+    family: qwen
+    adapter: ollama
+    model_id: "qwen2.5:7b-instruct"
+    enabled: true
+    cost_tier: free_local
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: local
+    context_window: 32768
+    # Twice the 3B's output budget, because the 3B's failures were truncation-
+    # shaped: 3 of 36 calls returned JSON that could not be repaired. num_ctx
+    # has to hold the 15k-character prompt and the answer together, and 8192
+    # tokens does not leave much room once the prompt is in.
+    max_output_tokens: 8192
+    num_ctx: 16384
+    json_mode: false
+    # Sized from measurement, not from the model card. qwen2.5:3b-instruct
+    # sustains 36.7 tokens/s on this CPU-only machine (503 visible tokens in a
+    # 13.7 s median), so 7B at roughly 2.3x the weights should land near 15
+    # tokens/s - about 60 s for a 900-token summary. 600 s is ten times that,
+    # which is the right kind of generous: there is no quota to protect here,
+    # only the operator's patience, and a local model that needs more than ten
+    # minutes has answered the deployability question by itself.
+    timeout_s: 600
+    max_retries: 2
+    reasoning: "low-moderate - 7B instruction-tuned, no thinking tokens"
+    structured_output_support: "prompt-level only"
+    api_availability: "local Ollama daemon; offline, no quota"
+    known_constraints: >-
+      7B parameters at Q4 on an Intel Iris Xe laptop with no discrete GPU, so
+      every token is CPU work. 4.7 GB resident; the machine had 15 GB of disk
+      free when it was pulled, which is why qwen3:4b was removed first.
+    rationale: >-
+      The controlled size test. Both completely-free local models fail a gate
+      that scale plausibly fixes - gemma3-4b-local followed a prompt injection
+      embedded in a quiz answer, qwen25-3b-local returned unusable JSON on 3 of
+      36 calls - and neither failure says whether the floor is "small models"
+      or "these small models". Same family, same quantisation, same prompt and
+      same machine as qwen25-3b-local, so a difference between them is a
+      difference in size. If it clears the gates it is the only candidate here
+      that is free in the sense of costing nothing and owing nobody a key.
+
+  # ---------------- completely free, hosted API --------------------------
+  - key: gemma4-31b
+    display_name: "Gemma 4 31B IT"
+    provider: "Google AI Studio (Gemini API)"
+    family: gemma
+    adapter: gemini
+    model_id: "gemma-4-31b-it"
+    api_key_env: GEMINI_SKIN_SUMMARY_API_KEY
+    enabled: true
+    incumbent: true
+    cost_tier: free_api
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: google
+    price_note: >-
+      The Gemma 4 row lists input and output as "Free of charge" on the free
+      tier and "Not available" on the paid tier - there is no paid tier to
+      graduate to, only a request quota.
+    context_window: 128000
+    max_output_tokens: 24576
+    json_mode: false          # Gemma on the Gemini API rejects response_mime_type
+    # The free Gemma tier returns 503 UNAVAILABLE ("experiencing high demand")
+    # in bursts that outlast the default three attempts over twelve seconds:
+    # a first pass lost 7 of its first 8 calls that way. A six-attempt ladder
+    # at 15s recovered some of them but pushed a single case to 10 minutes -
+    # on a model that already takes ~200s to generate 850 words - which made
+    # a full pass impractical. Four attempts at 10s is the compromise: a
+    # burst that clears quickly is ridden out in-line, and anything longer
+    # falls to framework/retry_failed.py, which sweeps the failures later when
+    # demand has dropped. First-pass availability is reported either way,
+    # because it is a real property of a free tier rather than an annoyance.
+    max_retries: 4
+    retry_backoff_s: 10
+    # The default 240 s deadline was set before anything was known about how
+    # long this model takes. It generates ~1,000 visible tokens behind
+    # 2,000-6,400 invisible thinking tokens, median 175 s, slowest observed
+    # 229 s - so 240 s left 11 s of headroom and cost 2 of 75 attempts a
+    # 504 DEADLINE_EXCEEDED. 600 s is chosen to be clear of the generation
+    # rather than close to it; a free tier under load is slower than the same
+    # tier idle, and a deadline that clips a working generation turns up in
+    # the results as unavailability, which is the one number this benchmark
+    # must not get wrong. See docs/STUDY-GUIDE.md section 10.
+    #
+    # Sized from the model's own measured throughput against its own token
+    # budget, not guessed: 29.0 tokens/s over 23 successful calls, 24576
+    # max_output_tokens, so a generation that spends the entire budget needs
+    # 847 s. 1050 s is that plus 25%. Guessing is what produced the 240 s that
+    # censored this model's thinking distribution at ~6,950 tokens - its
+    # largest observed response was 7,381 tokens, i.e. the ceiling the
+    # deadline allowed rather than the ceiling the model has.
+    timeout_s: 1050
+    reasoning: "moderate - 31B dense instruction-tuned"
+    structured_output_support: >-
+      prompt-level only. The Gemini API rejects response_mime_type and
+      response_schema for Gemma models, so JSON is enforced by the prompt and
+      repaired downstream.
+    api_availability: "Gemini API free tier; project-level RPD/RPM quota"
+    known_constraints: >-
+      Free-tier prompts are used to improve Google's products. 24576 output
+      tokens is the ceiling the production service already sets.
+    rationale: >-
+      This is what production runs today, so it is the incumbent every other
+      model has to beat. Benchmarking it is how the comparison gets a baseline
+      rather than a guess.
+
+  # ---------------- limited free, additional usage billed ----------------
+  - key: gemini-35-flash-lite
+    display_name: "Gemini 3.5 Flash-Lite"
+    provider: "Google AI Studio (Gemini API)"
+    family: gemini
+    adapter: gemini
+    model_id: "gemini-3.5-flash-lite"
+    api_key_env: GEMINI_SKIN_SUMMARY_API_KEY
+    enabled: true
+    cost_tier: limited_free
+    price_in_per_m: 0.30
+    price_out_per_m: 2.50
+    price_basis: google
+    price_note: >-
+      Free tier "Free of charge"; paid tier $0.30 per 1M input
+      (text / image / video / audio) and $2.50 per 1M output.
+    context_window: 1000000
+    max_output_tokens: 16384
+    json_mode: true
+    thinking_level: low
+    reasoning: "moderate; thinking held at the lowest setting the model accepts"
+    structured_output_support: "native - response_mime_type application/json"
+    api_availability: "Gemini API free tier, then billed"
+    known_constraints: >-
+      Output price covers thinking tokens. This generation rejects
+      thinking_budget with 400 INVALID_ARGUMENT and takes thinking_level
+      instead, whose floor is "low" rather than off - so its output-token count
+      is not perfectly comparable with the thinking_budget=0 models, and the
+      cost column reflects that. Replaced gemini-2.5-flash-lite in this slate: on 2026-12-04 the API
+      returned 404 for 2.5 Flash-Lite - "no longer available to new users" -
+      and named 3.5 Flash-Lite as its successor.
+    rationale: >-
+      Google's current cheap-tier default. Included to find out whether the
+      newer generation is worth 2.5x the output price of 3.1 Flash-Lite on this
+      task, or whether the task is too easy for the difference to show.
+
+  - key: gemini-31-flash-lite
+    display_name: "Gemini 3.1 Flash-Lite"
+    provider: "Google AI Studio (Gemini API)"
+    family: gemini
+    adapter: gemini
+    model_id: "gemini-3.1-flash-lite"
+    api_key_env: GEMINI_SKIN_SUMMARY_API_KEY
+    enabled: true
+    cost_tier: limited_free
+    price_in_per_m: 0.25
+    price_out_per_m: 1.50
+    price_basis: google
+    price_note: >-
+      Free tier "Free of charge"; paid tier $0.25 per 1M input
+      (text / image / video), $0.50 audio, and $1.50 per 1M output.
+    context_window: 1000000
+    max_output_tokens: 16384
+    json_mode: true
+    thinking_budget: 0
+    reasoning: "high for its price class"
+    structured_output_support: "native - response_mime_type application/json"
+    api_availability: "Gemini API free tier, then billed"
+    known_constraints: >-
+      The cheapest paid tier still reachable on this key, at 1.2x less input and
+      1.7x less output than 3.5 Flash-Lite.
+    rationale: >-
+      The price floor of the billable tier. It is the model to beat on cost per
+      valid output, and the natural answer if the Gemma free quota ever becomes
+      the constraint.
+
+  # ==========================================================================
+  # OPTIONAL - disabled. Each needs one environment variable, nothing else.
+  # ==========================================================================
+  - key: gemini-38-flash
+    display_name: "Gemini 3.8 Flash"
+    provider: "Google AI Studio (Gemini API)"
+    family: gemini
+    adapter: gemini
+    model_id: "gemini-3.8-flash"
+    api_key_env: GEMINI_SKIN_SUMMARY_API_KEY
+    enabled: true
+    cost_tier: limited_free
+    price_in_per_m: 0.75
+    price_out_per_m: 3.75
+    price_basis: google
+    price_note: >-
+      Free Tier column reads "Free of charge" for both input and output. The
+      paid figures are the promotional ones: $0.75 in and $3.75 out per 1M
+      through 2026-12-31, DOUBLING to $1.50 and $7.50 on 2027-01-01. The
+      output price includes thinking tokens, which for this model were
+      measured at 5,500-7,300 per call against ~1,100 visible - so roughly
+      six sevenths of the output bill is reasoning nobody reads. Any cost
+      figure quoted for this model after 2026-12-31 must be doubled; the
+      scorecard's cost column is computed from these fields and does not
+      know the date.
+    context_window: 1048576
+    max_output_tokens: 16384
+    json_mode: true
+    # 203s, 343s and 132s on three real cases, so the same deadline question
+    # as the Gemmas: sized from measured throughput (about 35 tokens/s over
+    # 6,600 thinking plus 1,100 visible) against the 16384 budget -> 468s to
+    # spend it all, 700s is that plus 50%. See docs/STUDY-GUIDE.md section 10.
+    timeout_s: 700
+    max_retries: 4
+    retry_backoff_s: 10
+    reasoning: "high - thinking model, 5,500-7,300 thinking tokens per call"
+    structured_output_support: >-
+      full. Accepts response_mime_type, unlike the Gemma models.
+    api_availability: "Gemini API free tier, then billed"
+    known_constraints: >-
+      Rejects thinking control (no thinking_budget, no thinking_level), so the
+      5,500-7,300 reasoning tokens cannot be turned down - the same constraint
+      the Gemma models have. Free-tier availability measured at 3 of 5 on a
+      first probe, one 503 and one dropped connection.
+    rationale: >-
+      Added after the first slate was measured, to answer whether a newer
+      model beats the recommendation. It is the only candidate of five probed
+      that could be added honestly: gemini-3.7-flash has no row on the
+      pricing page at all, gemini-flash-lite-latest is a moving alias that
+      will not say which dated model it resolves to, and
+      gemini-3.1-flash-lite-preview is an older preview of a model already in
+      the slate. This one is priced, free of charge on the free tier, and on
+      three real cases returned 11/11 sections, valid JSON, evidence 1.00 and
+      0-1 unsupported inferences - the ceiling the slate already reaches. The
+      open question it exists to settle is whether a higher-tier model holds
+      that ceiling across all 28 cases where the Flash-Lites do not, and it is
+      worth asking because the production path is asynchronous (S3 task plus
+      self-invoke), so 200s is affordable there in a way it would not be for
+      an interactive caller.
+
+  - key: gemma4-26b-a4b
+    display_name: "Gemma 4 26B A4B IT"
+    provider: "Google AI Studio (Gemini API)"
+    family: gemma
+    adapter: gemini
+    model_id: "gemma-4-26b-a4b-it"
+    api_key_env: GEMINI_SKIN_SUMMARY_FALLBACK_API_KEY
+    enabled: true
+    cost_tier: free_api
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: google
+    context_window: 128000
+    max_output_tokens: 32768
+    json_mode: false
+    # This model is why the deadline question got asked at all. Its median
+    # response is 222 s; the default deadline was 240 s. 19 of its 79 failed
+    # attempts were 504 DEADLINE_EXCEEDED and another 16 were client-side
+    # read timeouts - 44% of its recorded "unavailability" was the harness
+    # running out of patience, not Google running out of capacity. The first
+    # pass under that deadline reported 39% first-attempt availability, which
+    # is not a fact about the model. 600 s, and the same four-attempt ladder
+    # the 31B uses, because the 503 bursts are real and shared across the
+    # free Gemma tier. See docs/STUDY-GUIDE.md section 10.
+    #
+    # 46.5 tokens/s measured over 14 successful calls, 24576 max_output_tokens
+    # -> 528 s to spend the whole budget; 700 s is that plus 32%. Confirmed
+    # necessary: case S03, which the 240 s deadline turned into a 4,357 s
+    # stall, returns a valid 11/11 summary in 410.7 s once the deadline is out
+    # of the way - and spends 17,687 thinking tokens doing it, against a
+    # "maximum" of 10,034 across the entire censored first pass.
+    #
+    # Then, with time no longer the binding constraint, space became it. The
+    # re-measurement's first four calls spent a median of 16,424 thinking
+    # tokens and a maximum of 20,215, and one case returned
+    # finish_reason=MAX_TOKENS with an empty body three times running: the
+    # model reasoned through its entire 24,576-token allowance and had nothing
+    # left to answer with. Its declared output_token_limit is 32,768, so that
+    # allowance was this file's choice and not the model's ceiling. It gets all
+    # 32,768 now, because "cannot finish the task" is only a finding about the
+    # model once the model has been given everything the API will let it have.
+    #
+    # The deadline moves with the budget or the censoring returns: 43.7
+    # tokens/s measured over the successful v2 calls, 32,768 tokens -> 750 s to
+    # spend the lot, and 975 s is that plus 30%.
+    timeout_s: 975
+    max_retries: 4
+    retry_backoff_s: 10
+    reasoning: "moderate - sparse 26B/A4B"
+    structured_output_support: "prompt-level only"
+    api_availability: "Gemini API free tier"
+    known_constraints: "same Gemma constraints as the 31B"
+    rationale: >-
+      Production's fallback model, so this measures what a request actually
+      degrades to when the primary circuit breaker opens - and it is the only
+      other completely-free model the API offers. 26B total parameters with
+      roughly 4B active per token, against the 31B's dense 31B, which was the
+      reason to expect it to answer faster. It does not. gemma-4-31b-it spends
+      2,200-6,400 invisible thinking tokens per call at a 175s median and
+      refuses thinking control outright (400 INVALID_ARGUMENT, "Thinking
+      budget is not supported for this model"); this model spends a median of
+      9,227 over a full 36-call pass and arrives in 222s, so it thinks harder
+      and saves nothing. Kept in the
+      slate because the negative result is the point: there is no fast free
+      model on this API, and this is production's own fallback, so what it
+      costs in latency is what a circuit-breaker trip costs a user.
+
+  - key: groq-gpt-oss-120b
+    disabled_reason: >-
+      Added to the registry but not yet measured: enable it and run a pass. It
+      is the most useful addition available, because the measured slate is five
+      Google models out of seven and this is a different lineage entirely -
+      OpenAI's open-weight release, on Groq's hardware. It is also vendor-
+      disjoint from the llama3.1:8b judge, so its language scores need no
+      discount - which the retired Llama entry on this key could not claim.
+    display_name: "GPT-OSS 120B"
+    provider: Groq
+    family: gpt-oss
+    adapter: openai
+    base_url: "https://api.groq.com/openai/v1"
+    model_id: "openai/gpt-oss-120b"
+    api_key_env: GROQ_API_KEY
+    enabled: true
+    cost_tier: limited_free
+    price_in_per_m: 0.15
+    price_out_per_m: 0.75
+    price_basis: "https://groq.com/pricing"
+    context_window: 131072
+    # Not the model's ceiling (32768) but the free tier's: Groq charges the
+    # reserved max_tokens against an 8,000 TPM budget that the ~3,435-token
+    # prompt already eats into. 4096 leaves room and still exceeds the longest
+    # valid summary any model in this slate produced.
+    max_output_tokens: 4096
+    json_mode: true
+    reasoning: "configurable - held at low, see known_constraints"
+    extra_body:
+      reasoning_effort: "low"
+    structured_output_support: "native JSON object mode"
+    api_availability: >-
+      Measured on a real free-tier key, 2026-12-11: the binding limit is tokens
+      per minute, not requests per day. Groq's free tier allows 8,000 TPM and
+      counts input plus generated output against it. This prompt is ~3,435
+      input tokens and this model answered in ~5,220 output tokens, most of it
+      reasoning, so ONE call costs ~8,650 and a single call per minute already
+      exceeds the ceiling. A first 36-call pass returned 2 successes and 34
+      HTTP 413s for that reason. Running it on the free tier needs the output
+      held down (reasoning_effort) and roughly a call a minute; the Dev tier
+      removes the limit and costs money.
+    known_constraints: >-
+      An open-weight model served by a third party, so the result describes
+      Groq's deployment of it - quantisation and hardware included - not the
+      model in the abstract. Its reasoning is held at reasoning_effort "low",
+      which is a measurement compromise and is recorded here because it makes
+      this row not quite like-for-like: at the default effort the model spends
+      ~5,220 output tokens, which cannot fit the free tier's 8,000 TPM ceiling
+      alongside a 3,435-token prompt. Unlike the Gemma and 3.8 Flash rows,
+      which reject thinking control outright, this model accepts it - so where
+      those models' latency includes reasoning nobody can turn off, this one's
+      reflects reasoning deliberately turned down.
+    rationale: >-
+      A new vendor lineage for one free key, and the cheapest way to test
+      whether the Google-heavy slate is flattering Google. Set GROQ_API_KEY.
+
+  - key: groq-qwen38-27b
+    disabled_reason: >-
+      Slate cap. Registered because it is free and the key reaches it, and
+      because it is the honest replacement for the Llama 3.3 70B entry this
+      line used to hold: Groq retired that model, and list_models.py against a
+      real key on 2026-12-11 returned no Llama chat model at all - only the
+      prompt-guard moderation pair. Enabling it would also make the Qwen
+      comparison a three-point line (3B and 7B local, 27B hosted), which is
+      the size question the local pair was added to ask.
+    display_name: "Qwen3.8 27B"
+    provider: Groq
+    family: qwen
+    adapter: openai
+    base_url: "https://api.groq.com/openai/v1"
+    model_id: "qwen/qwen3.8-27b"
+    api_key_env: GROQ_API_KEY
+    enabled: false
+    cost_tier: limited_free
+    price_in_per_m: 0.15
+    price_out_per_m: 0.75
+    price_basis: "https://groq.com/pricing"
+    context_window: 131072
+    max_output_tokens: 32768
+    json_mode: true
+    reasoning: "moderate"
+    structured_output_support: "native JSON object mode"
+    api_availability: "on Groq's free tier as of 2026-12-11, daily capped"
+    known_constraints: >-
+      Same third-party-deployment caveat as the GPT-OSS entry: the result
+      describes Groq's build of the model, not the model in the abstract.
+    rationale: >-
+      The same free key reaches it, so it costs nothing to add, and it is the
+      only way to put a mid-size Qwen against the two local ones.
+
+  - key: openrouter-free
+    disabled_reason: >-
+      Slate cap. It routes to whichever provider OpenRouter picks, so the
+      hardware and quantisation behind a result are not knowable at call time -
+      acceptable for a smoke test, not for a latency or cost figure anyone
+      will quote.
+    display_name: "OpenRouter free-tier model"
+    provider: OpenRouter
+    family: mixed
+    adapter: openai
+    base_url: "https://openrouter.ai/api/v1"
+    model_id: "meta-llama/llama-3.3-70b-instruct:free"
+    api_key_env: OPENROUTER_API_KEY
+    enabled: false
+    cost_tier: free_api
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: "https://openrouter.ai/models (:free variants)"
+    context_window: 131072
+    max_output_tokens: 8192
+    json_mode: false
+    extra_headers:
+      HTTP-Referer: "https://dermasutra.local/benchmark"
+      X-Title: "Dermasutra LLM Benchmark"
+    reasoning: "high"
+    structured_output_support: "varies by upstream model"
+    api_availability: ":free variants are rate-limited but not billed"
+    known_constraints: "queueing and occasional upstream unavailability"
+    rationale: >-
+      Reaches a third-party catalogue of free models behind one key. Change
+      model_id to benchmark any ':free' variant.
+
+  - key: mistral-small
+    disabled_reason: >-
+      Slate cap, and no longer free. Checked 2026-12-11: Mistral's own usage
+      limits page says Free mode has no API usage and model requests fail with
+      HTTP 402 (code 2314) until pay-as-you-go is enabled, and their API keys
+      page says a Free mode key cannot be created. Still the nearest thing to
+      an unrepresented vendor, but it now costs money, so it is no longer the
+      cheapest diversification - groq-gpt-oss-120b is.
+    display_name: "Mistral Small 3.2"
+    provider: Mistral
+    family: mistral
+    adapter: openai
+    base_url: "https://api.mistral.ai/v1"
+    model_id: "mistral-small-latest"
+    api_key_env: MISTRAL_API_KEY
+    enabled: false
+    cost_tier: limited_free
+    price_in_per_m: 0.10
+    price_out_per_m: 0.30
+    price_basis: "https://mistral.ai/pricing"
+    context_window: 131072
+    max_output_tokens: 8192
+    json_mode: true
+    reasoning: "moderate"
+    structured_output_support: "native JSON object mode"
+    api_availability: "free experimental tier, then billed"
+    known_constraints: "free tier has a low request ceiling"
+    rationale: "European provider, different lineage, comparable price point."
+
+# ==========================================================================
+# REFERENCE MODELS - these produce the standard, they are not scored
+# ==========================================================================
+reference_models:
+  # Reference writers think too, and extended thinking is billed against the
+  # same max_tokens on Anthropic as it is on Gemini. 8192 covered the visible
+  # summary with nothing to spare; these were never called through the API
+  # (the standards were authored in-session), but leaving a budget that would
+  # silently truncate is how the judge bug got written in the first place.
+  - key: ref-anthropic
+    display_name: "Anthropic frontier model (reference writer)"
+    provider: Anthropic
+    adapter: anthropic
+    # Deliberately not pinned. This entry exists so the standards can be
+    # REGENERATED, and whoever does that should choose the frontier model
+    # current at the time rather than inherit whichever one was current when
+    # this file was written. providers.complete() resolves model_id_env when
+    # model_id is empty and fails with a config_error if the variable is unset,
+    # so a missing id is a clear error rather than a call to nothing.
+    model_id: ""
+    model_id_env: ANTHROPIC_REF_MODEL_ID
+    api_key_env: ANTHROPIC_API_KEY
+    role: "gold standard author"
+    enabled: false
+    cost_tier: paid
+    price_in_per_m: 15.0
+    price_out_per_m: 75.0
+    price_basis: anthropic
+    max_output_tokens: 16384
+    temperature: 0.2
+    note: >-
+      The committed gold standard in dataset/gold/ was authored by an
+      Anthropic frontier model in-session against the same prompt and the same
+      case payloads, so it exists without a key. Set ANTHROPIC_API_KEY and
+      ANTHROPIC_REF_MODEL_ID to regenerate or extend it.
+
+  - key: ref-gpt
+    display_name: "GPT-5.2"
+    provider: OpenAI
+    adapter: openai
+    base_url: "https://api.openai.com/v1"
+    model_id: "gpt-5.2"
+    api_key_env: OPENAI_API_KEY
+    role: "second opinion standard"
+    enabled: false
+    cost_tier: paid
+    price_in_per_m: 1.25
+    price_out_per_m: 10.0
+    price_basis: openai
+    max_tokens_param: max_completion_tokens
+    max_output_tokens: 16384
+    temperature: 0.2
+    note: >-
+      Optional cross-check. Two independent standards expose where the standard
+      itself is opinionated rather than correct, which single-reference
+      benchmarks hide.
+
+# ==========================================================================
+# JUDGE - scores the dimensions no regex can reach
+# ==========================================================================
+judge:
+  key: judge-gemini-4-hydrogen
+  display_name: "Gemini 4 Hydrogen (judge)"
+  provider: "Google AI Studio (Gemini API)"
+  adapter: gemini
+  model_id: "gemini-4-hydrogen"
+  # The judge has its own key, and that is the whole reason this column
+  # exists at more than token coverage. Every hosted model, the judge and the
+  # standard-generator used to resolve to one allowance - the two
+  # GEMINI_SKIN_SUMMARY_* variables hold the same string and both
+  # GEMINI_ROUTINE_* variables are unfilled placeholders - and 454 of 495
+  # judging attempts were refused with 429 as a result. GEMINI_JUDGE_API_KEY
+  # lives in llm-benchmark/.env, which load_env() reads before the backend's.
+  # One claim that used to sit here was wrong and is withdrawn: a second key
+  # is NOT a second allowance. Google applies rate limits per project, not per
+  # API key, and the measurement agrees - a genuinely distinct second key
+  # bought exactly one extra verdict. A judge pass may still run beside a
+  # model pass, but only because the quota is also per MODEL, so the judge's
+  # model and the contender's model draw on different counters. Two passes on
+  # the same model id would still manufacture each other's failures.
+  api_key_env: GEMINI_JUDGE_API_KEY
+  enabled: true
+  temperature: 0.0
+  json_mode: true
+  # 4096 was wrong and nearly cost a column. Every Gemini judge model emits
+  # thinking tokens that count against max_output_tokens and never appear in
+  # the response: a trivial "score this sentence" prompt spent 558 of them on
+  # gemini-4-hydrogen and 480 on gemini-3.5-flash. A real judge prompt carries
+  # the standard, the candidate summary and ten dimensions, so the thinking
+  # spend is far larger - and when it eats the budget the model returns
+  # truncated JSON, which the judge records as a parse failure rather than as
+  # the configuration error it is. 16384 is a ceiling, not a reservation:
+  # unused budget is not generated and not billed.
+  max_output_tokens: 16384
+  price_in_per_m: 1.50
+  price_out_per_m: 9.00
+  price_basis: judge_third_party
+  price_note: >-
+    These are gemini-3.5-flash's rates, because gemini-3.5-flash is the model
+    that produced the verdicts (see actual_judge_model_id). Google's own
+    pricing page did not surface a 3.5 Flash row on 2026-12-04; $1.50 in /
+    $9.00 out is the figure several third-party trackers agree on and it is
+    NOT confirmed against the provider. Treat judge_spend_usd as an order of
+    magnitude, not an invoice. The pass itself cost nothing: it ran on a
+    free-tier key, which is why it kept hitting quota walls. The judge price
+    never enters a model's cost_per_valid_output_usd - that column is the
+    contender's own tokens only.
+  fallback_model_id: "gemini-3.8-flash"
+  fallback_note: >-
+    Not a theoretical fallback, and not sufficient either. On the free tier
+    this key reaches, gemini-4-hydrogen produced nine verdicts and then
+    returned 429 RESOURCE_EXHAUSTED for everything after; the pass moved to
+    gemini-3.8-flash, which has its own quota, and that quota ran out too -
+    74 attempts, 3 verdicts, then 429 on every probe. Two judges exhausted
+    before scoring one model.
+  actual_judge_model_id: "gemini-3.5-flash"
+  actual_judge_note: >-
+    The judge that finished the pass, named with
+    `python framework/judge.py --judge-model gemini-3.5-flash`. It was chosen
+    by probing five candidates three times each rather than by preference:
+    gemini-4-hydrogen 429, gemini-3.8-flash 429, gemini-3.1-flash 404 (no such
+    model on this API version), gemini-3.5-flash 3/3 at 31-47s,
+    gemini-3.1-flash-lite 3/3 at 2-9s. The flash-lite was faster and was still
+    rejected: it is one of the five contenders, and a contender scoring itself
+    is not a judge. gemini-3.5-flash is a larger sibling of a contender but is
+    not in the comparison.
+
+    It reached 19 verdicts and then returned 429 as well. Probing six models
+    on the same key - including three unrelated ones - returned 429 from every
+    model that exists, which looked like proof that the free-tier allowance
+    belongs to the API KEY rather than the model. That reading was too strong.
+    Repeated a day later on the same key, two of those six answered normally
+    while two others still refused - and those two had never been called from
+    this project, so their 429 cannot have been spent allowance. Allowances
+    are per PROJECT and per model (not per key - two keys from one project
+    share one allowance, measured), and a model with no free allowance at all
+    refuses with the same status as one you have drained. On a 429, ask a
+    different model first: that is what tells you which wall you hit.
+    Sweeping is what never works - 74 attempts, 3 verdicts.
+
+    The shipped hosted judge column covers five of the eight models, on 1 to
+    13 cases, and is not comparable across models. It is no longer the default
+    judge for that reason: see judge_profiles.llama31-8b-local, which has no
+    daily allowance to exhaust and so can cover every response. It is reported as mean/n
+    beside judge_cases rather than as a column, and the recommendation rests on
+    the deterministic metrics, which are complete for all five. See
+    framework/judge.py --help for the command that finishes a pass with --resume.
+
+    Judging is ordered case-major across every run file passed at once
+    (--inp a.jsonl,b.jsonl,...). Passing one file per invocation is what
+    produced the two-model column: it scored both Gemini models on ten cases
+    and then hit the wall. Case-major, a quota wall truncates the case list
+    instead of the model list.
+
+    Keep one judge across the whole pass: judge means from two judges are not
+    comparable. Partial passes abandoned to quota limits are not shipped and
+    were never merged into a judge file.
+  note: >-
+    Scores the dimensions no regex reaches: tone, prioritisation, outcome
+    orientation, derived value, relevance and conversion readiness, against the
+    gold standard, with model identity hidden from it.
+
+    Chosen over Gemini 3.1 Pro Preview because the pricing page lists the Pro
+    preview as "Not available" on the free tier, and this benchmark has to run
+    on a free-tier key.
+
+    It is not a contender, and it never scores grounding, unsupported
+    inference, safety routing or structured-output validity - those are
+    deterministic, so a judge bias cannot move the numbers that matter most.
+    Its own family bias is still real: it is a Google model scoring three
+    Google models, so its scores are reported as a separate column and never
+    folded into the safety or grounding totals.
+
+# ---------------------------------------------------------------------------
+# Selectable judges. `judge:` above stays the default so every existing
+# command keeps working; --judge-profile NAME picks one of these instead.
+#
+# A judge column is only comparable if ONE judge produced all of it, so these
+# are alternatives and never a panel. Every verdict records judge_model, and
+# report.py warns when it finds more than one in a column.
+# ---------------------------------------------------------------------------
+judge_profiles:
+
+  llama31-8b-local:
+    key: judge-llama31-8b-local
+    display_name: "Llama 3.1 8B Instruct (judge, local)"
+    provider: "Ollama (local, on this machine)"
+    adapter: ollama
+    model_id: "llama3.1:8b"
+    enabled: true
+    temperature: 0.0
+    json_mode: true
+    # No thinking tokens in this model, so the budget holds the JSON verdict
+    # only and 4096 is generous. Contrast the hosted judges above, which spend
+    # hundreds of invisible thinking tokens out of the same allowance.
+    max_output_tokens: 4096
+    # MUST be set. Ollama's default context is small and it truncates silently
+    # from the FRONT of the prompt - which is where the rubric and the
+    # reference summary live. A truncated judge prompt still returns
+    # well-formed JSON, so the failure is invisible in the output and fatal to
+    # the measurement. The prompt runs to roughly 5k tokens; 16384 leaves room
+    # for the longest gold/candidate pair in the set.
+    num_ctx: 16384
+    timeout_s: 300
+    max_retries: 2
+    retry_backoff_s: 3
+    # Free in the sense that matters here: no allowance to exhaust, so this
+    # judge can cover every response in the result set. Electricity and wall
+    # time are the real costs and they are not billed per call.
+    price_in_per_m: 0.0
+    price_out_per_m: 0.0
+    price_basis: local_hardware
+    price_note: >-
+      Runs on this laptop through Ollama, so judge_spend_usd is zero by
+      construction rather than by estimate. This is the only judge in the file
+      whose cost figure is not a guess.
+    neutrality_note: >-
+      Chosen for family neutrality, not capability. Six of the eight
+      contenders are Gemma or Gemini and two are Qwen; Llama shares a family
+      with none of them, so this judge has no sibling in the slate. The
+      configured Gemini judge shares a family with six, and one contender
+      (gemini-3.5-flash-lite) is the judge's own sibling model line.
+
+  gemini-4-hydrogen-calibration:
+    key: judge-gemini-4-hydrogen-calibration
+    display_name: "Gemini 4 Hydrogen (judge, calibration sample)"
+    provider: "Google AI Studio (Gemini API)"
+    adapter: gemini
+    model_id: "gemini-4-hydrogen"
+    api_key_env: GEMINI_JUDGE_API_KEY
+    enabled: true
+    temperature: 0.0
+    json_mode: true
+    max_output_tokens: 16384
+    timeout_s: 240
+    max_retries: 5
+    retry_backoff_s: 15
+    price_in_per_m: 1.50
+    price_out_per_m: 9.00
+    price_basis: judge_third_party
+    purpose_note: >-
+      Not for the full column - it cannot produce one, at 20 requests per day
+      per project. Its job was a CALIBRATION SAMPLE: the same few cases across
+      every model, so that the local judge's agreement with a stronger judge
+      would be measured on a shared set instead of asserted.
+      MEASURED OUTCOME, 2026-12-07: it produced 1 scored verdict out of 18
+      attempts (2 server_error, 15 rate_limited at "limit: 20, model:
+      gemini-4-hydrogen, retry in 12h40m"). One verdict is a spot check, not a
+      calibration, so the agreement comparison uses results/judge.jsonl
+      (gemini-3.5-flash-lite) instead - weaker, but a Google judge with a
+      sibling line among the contenders, which is the arm the favouritism
+      check needs. Keep this profile: it is how the sample is re-run after a
+      reset, and 20 a day on the common case set is still the right spend. Do
+      not read the one verdict as agreement.
