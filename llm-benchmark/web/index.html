@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dermasutra - Skin Summary LLM Benchmark</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Dermasutra &mdash; skin summary LLM benchmark</h1>
+  <div class="sub" id="headline-sub">
+    Models benchmarked on real quiz cases with the production prompt unchanged, scored against
+    hand-authored standard summaries. Every number on this page comes from a real API call
+    recorded in <span class="mono">results/</span>. This line is replaced with the measured
+    counts once the data loads.
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main>
+  <section class="view" id="view-overview"></section>
+  <section class="view" id="view-scorecard"></section>
+  <section class="view" id="view-cases"></section>
+  <section class="view" id="view-live"></section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
