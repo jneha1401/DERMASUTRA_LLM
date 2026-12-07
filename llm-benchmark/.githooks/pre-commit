@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+# Refuse a commit whose staged content looks like a credential.
+#
+# Installed with:   git config core.hooksPath .githooks
+# Bypassed with:    git commit --no-verify     (a decision, not an accident)
+#
+# This is a shim rather than the scanner itself because the scan has to open
+# ZIP containers - .docx is a zip, and the leak this hook exists to prevent was
+# a key pasted into a Word document, which no plain-text grep could see.
+# Shell cannot do that; Python can.
+set -u
+
+DIR=$(dirname "$0")
+SCAN="$DIR/precommit_scan.py"
+
+[ -f "$SCAN" ] || {
+    echo "pre-commit: $SCAN is missing; not scanning." >&2
+    echo "pre-commit: refusing to pass silently - restore it or use --no-verify." >&2
+    exit 1
+}
+
+for PY in python python3 py; do
+    if command -v "$PY" >/dev/null 2>&1; then
+        exec "$PY" -I "$SCAN"
+    fi
+done
+
+# No interpreter. Fail closed: a scanner that cannot run must not report clean.
+echo "pre-commit: no python interpreter found, so staged files were NOT scanned." >&2
+echo "pre-commit: install python, or commit with --no-verify if you are certain." >&2
+exit 1
