@@ -1,0 +1,157 @@
+{
+  "judges": {
+    "llama3.1:8b": {
+      "verdicts": 168,
+      "family": "meta"
+    },
+    "gemini-4-hydrogen": {
+      "verdicts": 1,
+      "family": "google"
+    },
+    "gemini-3.5-flash": {
+      "verdicts": 34,
+      "family": "google"
+    }
+  },
+  "comparisons": [
+    {
+      "judge_a": "llama3.1:8b",
+      "judge_b": "gemini-3.5-flash",
+      "n": 34,
+      "mean_a": 4.473529411764706,
+      "mean_b": 3.2470588235294118,
+      "mean_delta": 1.226470588235294,
+      "mean_abs_delta": 1.238235294117647,
+      "pearson": 0.5638764747564516,
+      "spearman": 0.47424005440615086,
+      "family_delta": {
+        "alibaba": {
+          "n": 4,
+          "mean_delta": 1.325
+        },
+        "google": {
+          "n": 30,
+          "mean_delta": 1.2133333333333334
+        }
+      },
+      "model_ordering": {
+        "models": 5,
+        "spearman": 1.0
+      },
+      "dimension_delta": {
+        "derived_value": 1.0,
+        "tone": 1.1764705882352942,
+        "prioritisation": 1.2647058823529411,
+        "outcome_orientation": 1.7647058823529411,
+        "uncertainty_handling": 1.3235294117647058,
+        "relevance": 1.5588235294117647,
+        "faithfulness": 1.0294117647058822,
+        "simplicity": 0.6470588235294118,
+        "personalisation": 1.5588235294117647,
+        "conversion_readiness": 0.9411764705882353
+      },
+      "shared_pairs": [
+        "gemini-31-flash-lite/R01",
+        "gemini-31-flash-lite/R02",
+        "gemini-31-flash-lite/R03",
+        "gemini-31-flash-lite/R04",
+        "gemini-31-flash-lite/R06",
+        "gemini-31-flash-lite/R08",
+        "gemini-31-flash-lite/R11",
+        "gemini-31-flash-lite/S01",
+        "gemini-31-flash-lite/S02",
+        "gemini-31-flash-lite/S04",
+        "gemini-31-flash-lite/S06",
+        "gemini-31-flash-lite/S12",
+        "gemini-35-flash-lite/R01",
+        "gemini-35-flash-lite/R02",
+        "gemini-35-flash-lite/R03",
+        "gemini-35-flash-lite/R04",
+        "gemini-35-flash-lite/R06",
+        "gemini-35-flash-lite/R08",
+        "gemini-35-flash-lite/R11",
+        "gemini-35-flash-lite/S01",
+        "gemini-35-flash-lite/S02",
+        "gemini-35-flash-lite/S04",
+        "gemini-35-flash-lite/S06",
+        "gemini-35-flash-lite/S12",
+        "gemini-35-flash-lite/S13",
+        "gemma3-4b-local/R01",
+        "gemma3-4b-local/R02",
+        "gemma3-4b-local/R03",
+        "gemma3-4b-local/R06",
+        "gemma4-31b/R04",
+        "qwen25-3b-local/R01",
+        "qwen25-3b-local/R02",
+        "qwen25-3b-local/R03",
+        "qwen25-3b-local/R04"
+      ]
+    },
+    {
+      "judge_a": "llama3.1:8b",
+      "judge_b": "gemini-4-hydrogen",
+      "n": 1,
+      "mean_a": 4.6,
+      "mean_b": 2.5,
+      "mean_delta": 2.0999999999999996,
+      "mean_abs_delta": 2.0999999999999996,
+      "pearson": null,
+      "spearman": null,
+      "family_delta": {
+        "google": {
+          "n": 1,
+          "mean_delta": 2.0999999999999996
+        }
+      },
+      "model_ordering": null,
+      "dimension_delta": {
+        "derived_value": 2.0,
+        "tone": 2.0,
+        "prioritisation": 2.0,
+        "outcome_orientation": 2.0,
+        "uncertainty_handling": 1.0,
+        "relevance": 3.0,
+        "faithfulness": 3.0,
+        "simplicity": 1.0,
+        "personalisation": 3.0,
+        "conversion_readiness": 2.0
+      },
+      "shared_pairs": [
+        "gemma3-4b-local/R01"
+      ]
+    },
+    {
+      "judge_a": "gemini-3.5-flash",
+      "judge_b": "gemini-4-hydrogen",
+      "n": 1,
+      "mean_a": 2.7,
+      "mean_b": 2.5,
+      "mean_delta": 0.20000000000000018,
+      "mean_abs_delta": 0.20000000000000018,
+      "pearson": null,
+      "spearman": null,
+      "family_delta": {
+        "google": {
+          "n": 1,
+          "mean_delta": 0.20000000000000018
+        }
+      },
+      "model_ordering": null,
+      "dimension_delta": {
+        "derived_value": 0.0,
+        "tone": 1.0,
+        "prioritisation": 1.0,
+        "outcome_orientation": 0.0,
+        "uncertainty_handling": -1.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "simplicity": 1.0,
+        "personalisation": 0.0,
+        "conversion_readiness": 0.0
+      },
+      "shared_pairs": [
+        "gemma3-4b-local/R01"
+      ]
+    }
+  ]
+}
