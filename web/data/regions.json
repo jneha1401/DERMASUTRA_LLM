@@ -1,0 +1,128 @@
+{
+  "region_map_version": "0.1.0",
+  "landmark_convention": "face_mesh_468",
+  "notes": [
+    "Every region in section 5B of the master prompt has a stable ID here. A region is a group; a subregion is what a finding is actually assigned to.",
+    "Each subregion is anchored to points of the 468-point face mesh (MediaPipe Face Landmarker index convention), not to a rectangular subdivision of the face box.",
+    "anchors: mesh indices whose positions are averaged. nudge: [du, dv] shift of that average inside the face frame, in units of face width, for subregions with no landmark of their own. radius: nominal extent across the subregion, also in face-width units.",
+    "Left and right are ANATOMICAL - the subject's own. In this landmark set the subject's right side has negative x, so index 33 (right eye, outer corner) sits at x < 0 and index 263 (left eye, outer corner) at x > 0.",
+    "views: the capture views in which a subregion can normally be assessed. assessable=false marks a region ordinary photographs usually cannot cover; it stays a valid target so a finding can be placed there and flagged.",
+    "This file is the single source of truth. web/js/regions.js and pipeline/regions.py both read it."
+  ],
+  "regions": [
+    {
+      "id": "forehead",
+      "name": "Forehead",
+      "subregions": [
+        { "id": "upper_forehead", "name": "Upper forehead", "side": "center", "anchors": [10, 151], "radius": 0.21, "views": ["front"] },
+        { "id": "central_forehead", "name": "Central forehead", "side": "center", "anchors": [151, 107, 336], "radius": 0.19, "views": ["front"] },
+        { "id": "left_forehead", "name": "Left forehead", "side": "left", "anchors": [300, 334], "nudge": [0.03, 0.15], "radius": 0.17, "views": ["front", "left_profile"] },
+        { "id": "right_forehead", "name": "Right forehead", "side": "right", "anchors": [70, 105], "nudge": [-0.03, 0.15], "radius": 0.17, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "glabella_brow",
+      "name": "Glabella, brow and temples",
+      "subregions": [
+        { "id": "glabella", "name": "Glabella (between eyebrows)", "side": "center", "anchors": [9, 8], "radius": 0.10, "views": ["front"] },
+        { "id": "left_eyebrow_region", "name": "Left eyebrow region", "side": "left", "anchors": [334, 336], "radius": 0.13, "views": ["front", "left_profile"] },
+        { "id": "right_eyebrow_region", "name": "Right eyebrow region", "side": "right", "anchors": [105, 107], "radius": 0.13, "views": ["front", "right_profile"] },
+        { "id": "left_temple", "name": "Left temple", "side": "left", "anchors": [389, 356], "radius": 0.13, "views": ["front", "left_profile"] },
+        { "id": "right_temple", "name": "Right temple", "side": "right", "anchors": [162, 127], "radius": 0.13, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "periorbital",
+      "name": "Periorbital",
+      "subregions": [
+        { "id": "left_upper_eyelid", "name": "Left upper eyelid", "side": "left", "anchors": [386], "radius": 0.085, "views": ["front", "left_profile"] },
+        { "id": "right_upper_eyelid", "name": "Right upper eyelid", "side": "right", "anchors": [159], "radius": 0.085, "views": ["front", "right_profile"] },
+        { "id": "left_lower_eyelid", "name": "Left lower eyelid", "side": "left", "anchors": [374], "radius": 0.085, "views": ["front", "left_profile"] },
+        { "id": "right_lower_eyelid", "name": "Right lower eyelid", "side": "right", "anchors": [145], "radius": 0.085, "views": ["front", "right_profile"] },
+        { "id": "left_under_eye", "name": "Left under-eye", "side": "left", "anchors": [374, 263, 362], "nudge": [0, -0.12], "radius": 0.12, "views": ["front", "left_profile"] },
+        { "id": "right_under_eye", "name": "Right under-eye", "side": "right", "anchors": [145, 33, 133], "nudge": [0, -0.12], "radius": 0.12, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "subregions": [
+        { "id": "nasal_bridge", "name": "Nasal bridge", "side": "center", "anchors": [168, 6], "radius": 0.10, "views": ["front", "left_profile", "right_profile"] },
+        { "id": "nasal_tip", "name": "Nasal tip", "side": "center", "anchors": [1, 4], "radius": 0.10, "views": ["front", "left_profile", "right_profile"] },
+        { "id": "left_nasal_ala", "name": "Left nasal ala", "side": "left", "anchors": [327], "radius": 0.075, "views": ["front", "left_profile"] },
+        { "id": "right_nasal_ala", "name": "Right nasal ala", "side": "right", "anchors": [98], "radius": 0.075, "views": ["front", "right_profile"] },
+        { "id": "left_nasal_sidewall", "name": "Left nasal sidewall", "side": "left", "anchors": [279, 358], "radius": 0.08, "views": ["front", "left_profile"] },
+        { "id": "right_nasal_sidewall", "name": "Right nasal sidewall", "side": "right", "anchors": [49, 129], "radius": 0.08, "views": ["front", "right_profile"] },
+        { "id": "columella", "name": "Columella", "side": "center", "anchors": [2], "radius": 0.05, "views": ["front"] }
+      ]
+    },
+    {
+      "id": "cheeks",
+      "name": "Cheeks",
+      "subregions": [
+        { "id": "left_upper_cheek", "name": "Left upper cheek", "side": "left", "anchors": [280, 330], "radius": 0.155, "views": ["front", "left_profile"] },
+        { "id": "left_central_cheek", "name": "Left central cheek", "side": "left", "anchors": [425, 280], "radius": 0.165, "views": ["front", "left_profile"] },
+        { "id": "left_lower_cheek", "name": "Left lower cheek", "side": "left", "anchors": [426, 397], "radius": 0.155, "views": ["front", "left_profile"] },
+        { "id": "right_upper_cheek", "name": "Right upper cheek", "side": "right", "anchors": [50, 101], "radius": 0.155, "views": ["front", "right_profile"] },
+        { "id": "right_central_cheek", "name": "Right central cheek", "side": "right", "anchors": [205, 50], "radius": 0.165, "views": ["front", "right_profile"] },
+        { "id": "right_lower_cheek", "name": "Right lower cheek", "side": "right", "anchors": [206, 172], "radius": 0.155, "views": ["front", "right_profile"] },
+        { "id": "left_malar", "name": "Left malar region", "side": "left", "anchors": [345, 280], "radius": 0.14, "views": ["front", "left_profile"] },
+        { "id": "right_malar", "name": "Right malar region", "side": "right", "anchors": [116, 50], "radius": 0.14, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "nasolabial",
+      "name": "Nasolabial",
+      "subregions": [
+        { "id": "left_nasolabial_fold", "name": "Left nasolabial fold", "side": "left", "anchors": [327, 291], "radius": 0.09, "views": ["front", "left_profile"] },
+        { "id": "right_nasolabial_fold", "name": "Right nasolabial fold", "side": "right", "anchors": [98, 61], "radius": 0.09, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "perioral",
+      "name": "Perioral",
+      "subregions": [
+        { "id": "upper_lip_area", "name": "Upper-lip area", "side": "center", "anchors": [0], "radius": 0.11, "views": ["front"] },
+        { "id": "lower_lip_area", "name": "Lower-lip area", "side": "center", "anchors": [17], "radius": 0.11, "views": ["front"] },
+        { "id": "left_mouth_corner", "name": "Left mouth corner", "side": "left", "anchors": [291], "radius": 0.075, "views": ["front", "left_profile"] },
+        { "id": "right_mouth_corner", "name": "Right mouth corner", "side": "right", "anchors": [61], "radius": 0.075, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "chin_jaw",
+      "name": "Chin and jaw",
+      "subregions": [
+        { "id": "central_chin", "name": "Central chin", "side": "center", "anchors": [175, 199], "radius": 0.13, "views": ["front"] },
+        { "id": "left_chin", "name": "Left chin", "side": "left", "anchors": [379, 175], "radius": 0.11, "views": ["front", "left_profile"] },
+        { "id": "right_chin", "name": "Right chin", "side": "right", "anchors": [150, 175], "radius": 0.11, "views": ["front", "right_profile"] },
+        { "id": "left_jawline", "name": "Left jawline", "side": "left", "anchors": [365, 379], "nudge": [-0.015, 0.03], "radius": 0.14, "views": ["front", "left_profile"] },
+        { "id": "right_jawline", "name": "Right jawline", "side": "right", "anchors": [136, 150], "nudge": [0.015, 0.03], "radius": 0.14, "views": ["front", "right_profile"] },
+        { "id": "left_mandibular", "name": "Left mandibular region", "side": "left", "anchors": [288, 361], "nudge": [-0.025, 0.0], "radius": 0.15, "views": ["front", "left_profile"] },
+        { "id": "right_mandibular", "name": "Right mandibular region", "side": "right", "anchors": [58, 132], "nudge": [0.025, 0.0], "radius": 0.15, "views": ["front", "right_profile"] }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other visible regions",
+      "subregions": [
+        { "id": "left_facial_side", "name": "Left facial side", "side": "left", "anchors": [454, 323], "nudge": [-0.025, 0.0], "radius": 0.17, "views": ["left_profile"] },
+        { "id": "right_facial_side", "name": "Right facial side", "side": "right", "anchors": [234, 93], "nudge": [0.025, 0.0], "radius": 0.17, "views": ["right_profile"] },
+        {
+          "id": "left_ear", "name": "Left ear", "side": "left", "anchors": [454], "nudge": [0.13, 0.02], "radius": 0.12,
+          "views": ["left_profile"], "assessable": false,
+          "note": "Outside the face mesh. Anchored just behind the left tragion; usually obscured by hair."
+        },
+        {
+          "id": "right_ear", "name": "Right ear", "side": "right", "anchors": [234], "nudge": [-0.13, 0.02], "radius": 0.12,
+          "views": ["right_profile"], "assessable": false,
+          "note": "Outside the face mesh. Anchored just behind the right tragion; usually obscured by hair."
+        },
+        {
+          "id": "neck", "name": "Neck", "side": "center", "anchors": [152], "nudge": [0, -0.30], "radius": 0.22,
+          "views": [], "assessable": false,
+          "note": "Only assessable if an optional photograph includes the neck."
+        }
+      ]
+    }
+  ]
+}

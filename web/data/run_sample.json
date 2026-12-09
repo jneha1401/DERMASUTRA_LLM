@@ -1,0 +1,2866 @@
+{
+  "schema": "dermasutra.skin_analysis_report",
+  "report_version": "1.0.0",
+  "ontology_version": "0.1.0",
+  "region_map_version": "0.1.0",
+  "data_status": "model_output",
+  "data_status_note": "Produced by the heuristic_v0 pipeline: classical colour and texture detectors, not trained models. Confidences are raw, uncalibrated scores comparable within this run only.",
+  "coordinate_space": "normalized_view",
+  "coordinate_space_note": "Bounding boxes are [x0, y0, x1, y1] as fractions of the source view's frame, origin top-left. They are not pixel values and not mesh coordinates.",
+  "assessment_date": "2026-11-30",
+  "subject_ref": "anonymous",
+  "pipeline": {
+    "face_landmarker": "mediapipe face_landmarker (face_landmarker.task)",
+    "detector": "heuristic_v0",
+    "segmenter": "heuristic_v0 (connected components and subregion masks)",
+    "note": "Classical colour and texture detectors. No trained lesion model is in this pipeline, and the labels it can reach are limited accordingly."
+  },
+  "views": [
+    {
+      "view_id": "front",
+      "label": "Frontal",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": 0.4,
+        "pitch_deg": -4.2,
+        "roll_deg": 0.3
+      },
+      "quality": {
+        "status": "usable",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "pass",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [],
+        "measurements": {
+          "skin_pixels": 200443.0,
+          "face_width_px": 508.1,
+          "face_area_fraction": 0.1581,
+          "sharpness": 93.9,
+          "mean_lightness": 51.08,
+          "clipped_shadows": 0.0,
+          "clipped_highlights": 0.0,
+          "lighting_ratio": 0.877,
+          "shadow_fraction": 0.0133,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": 0.4,
+          "pitch_deg": -4.2,
+          "roll_deg": 0.3,
+          "blockiness": 0.0013
+        }
+      }
+    },
+    {
+      "view_id": "left_profile",
+      "label": "Left profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": 90.0,
+        "pitch_deg": -6.8,
+        "roll_deg": -9.5
+      },
+      "quality": {
+        "status": "usable",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "pass",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [],
+        "measurements": {
+          "skin_pixels": 182060.0,
+          "face_width_px": 514.9,
+          "face_area_fraction": 0.1596,
+          "sharpness": 102.78,
+          "mean_lightness": 50.31,
+          "clipped_shadows": 0.0,
+          "clipped_highlights": 0.0,
+          "lighting_ratio": 0.898,
+          "shadow_fraction": 0.0059,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": 90.0,
+          "pitch_deg": -6.8,
+          "roll_deg": -9.5,
+          "blockiness": 0.0054
+        }
+      }
+    },
+    {
+      "view_id": "right_profile",
+      "label": "Right profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": -90.0,
+        "pitch_deg": -8.4,
+        "roll_deg": 0.7
+      },
+      "quality": {
+        "status": "usable",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "pass",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [],
+        "measurements": {
+          "skin_pixels": 180029.0,
+          "face_width_px": 493.7,
+          "face_area_fraction": 0.1525,
+          "sharpness": 45.4,
+          "mean_lightness": 54.25,
+          "clipped_shadows": 0.0,
+          "clipped_highlights": 0.0,
+          "lighting_ratio": 0.961,
+          "shadow_fraction": 0.0053,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": -90.0,
+          "pitch_deg": -8.4,
+          "roll_deg": 0.7,
+          "blockiness": 0.0
+        }
+      }
+    }
+  ],
+  "image_quality_overall": {
+    "status": "usable",
+    "blocking_issues": [],
+    "warnings": [
+      "Pustules, nodules and cyst-like lesions are not reported: elevation and contents cannot be measured from an RGB photograph, and a pustule's bright centre is the same signal as glare on oily skin.",
+      "Scars are not reported: separating an atrophic scar from an enlarged pore needs oblique lighting that these captures do not control for.",
+      "No pigmented lesion is screened for malignancy. This prototype must not be used for that.",
+      "Lesions smaller than about 1% of face width are below the detector's resolution at a typical capture distance, so a count of very small lesions is a floor, not a total.",
+      "Regional findings mark where a face is most affected, not everywhere it is affected: each one has to stand out from the rest of the same face to be reported."
+    ]
+  },
+  "llm_interpretation": {
+    "used": true,
+    "model": "gemma-4-26b-a4b-it",
+    "summary": "Visible findings include diffuse erythema across several areas, such as the central chin, the left side of the face, the left cheek, the left mandibular region, the left nasal ala, the left nasolabial fold, the left temple, the lower lip area, the right jawline, the right lower eyelid, and the right nasal sidewall. Moderate erythema was also noted on the central chin, the left malar region, and the lower lip area.\n\nSeveral pigmented macules of undetermined origin were observed, including 3 in the left eyebrow region, 1 on the left temple, 1 on the upper lip area, 1 on the lower lip area, 1 on the left mouth corner, 1 on the right mouth corner, 1 on the right upper cheek, 1 on the right upper eyelid, 1 on the right nasal sidewall, 1 on the right jawline, and 2 in the right eyebrow region. Additionally, there was a possible association with uneven pigmentation on the left upper eyelid and periorbital hyperpigmentation-like darkening on the right under-eye.\n\nOther findings include a possible post-inflammatory erythema-like mark on the left lower eyelid, the nasal bridge, the right eyebrow region, the right lower eyelid, and the right nasal ala. A single open-comedone-like lesion was noted on the right nasal sidewall. A dry, scaling surface was visible on the right mouth corner, the right temple, the right under-eye, and the upper forehead.\n\nCertain findings could not be fully assessed; for example, the erythema could be a transient flush rather than fixed redness, and the pigmented marks cannot be distinguished from freckles or other lesions by this prototype. The severity of the post-inflammatory erythema-like marks was not assessed, and the left and right ears and the neck were not assessed.",
+    "note": "A hosted Google model summarised the structured findings. It received no photographs and no identifiers, and it could not add, remove or re-score any finding. The findings, their counts and the mapped questionnaire fields were sent to Google's Generative Language API, so they left this device and are subject to that provider's data handling."
+  },
+  "questionnaire_context": {
+    "source": "existing_questionnaire",
+    "source_note": "Read-only. Field names are the existing questionnaire's own; no question was added, reworded or re-scored for this page.",
+    "completed": true,
+    "respondent_label": null,
+    "mapped": [
+      {
+        "field": "primaryConcern",
+        "value": "acne_breakouts",
+        "relevance": "Names the concern the user came with. Does not confirm any visual finding."
+      },
+      {
+        "field": "currentConcerns",
+        "value": [
+          "acne_breakouts",
+          "post_acne_marks",
+          "pigmentation_dark_spots"
+        ],
+        "relevance": "What the user is worried about. Compared against the detected findings, never substituted for them."
+      },
+      {
+        "field": "acneTypes",
+        "value": [
+          "inflamed_pimples"
+        ],
+        "relevance": "User-reported lesion types. Kept apart from the morphology the images support."
+      },
+      {
+        "field": "acneLocation",
+        "value": [
+          "cheeks",
+          "jawline_chin"
+        ],
+        "relevance": "User-reported distribution. Compared against the detected distribution."
+      },
+      {
+        "field": "acneSeverity",
+        "value": "moderate",
+        "relevance": "User-reported severity, kept separate from the lesion-count estimate."
+      },
+      {
+        "field": "currentSymptoms",
+        "value": [
+          "redness",
+          "flaking"
+        ],
+        "relevance": "Symptoms cannot be seen in a photograph. Reported as context only."
+      },
+      {
+        "field": "skinReactivity",
+        "value": "sometimes_reacts",
+        "relevance": "Raises irritant and contact reactions among the differentials."
+      },
+      {
+        "field": "skincareTriggers",
+        "value": [
+          "new_products",
+          "exfoliating_acids"
+        ],
+        "relevance": "Possible contributors to redness and scaling."
+      },
+      {
+        "field": "productsReactedTo",
+        "value": "A strong exfoliating serum caused stinging.",
+        "relevance": "A past reaction, in the user's own words."
+      },
+      {
+        "field": "feelAfterCleansing",
+        "value": "oily_t_zone",
+        "relevance": "Context for surface shine and dryness observations."
+      },
+      {
+        "field": "skinFeelAsDayProgresses",
+        "value": "oily_and_dry",
+        "relevance": "Context for surface shine and dryness observations."
+      },
+      {
+        "field": "sunscreenUsage",
+        "value": "daily_once",
+        "relevance": "Relevant to pigmentation persistence."
+      },
+      {
+        "field": "outdoorExposure",
+        "value": "30_to_90_minutes",
+        "relevance": "Relevant to sun-associated pigmentation."
+      },
+      {
+        "field": "climate",
+        "value": "hot_humid",
+        "relevance": "Context for sebum-related shine and dryness."
+      },
+      {
+        "field": "environment",
+        "value": [
+          "urban_pollution",
+          "air_conditioned"
+        ],
+        "relevance": "Environmental context for irritation and dryness."
+      },
+      {
+        "field": "pregnancyStatus",
+        "value": "no",
+        "relevance": "Relevant to pigmentation patterns, and to what a clinician may advise."
+      },
+      {
+        "field": "stressLevel",
+        "value": "moderate",
+        "relevance": "User-reported context."
+      },
+      {
+        "field": "sleepHours",
+        "value": "6_to_7",
+        "relevance": "User-reported context."
+      },
+      {
+        "field": "ageGroup",
+        "value": "26_35",
+        "relevance": "Context for pigmentation and texture findings."
+      }
+    ],
+    "missing": [
+      {
+        "field": "existingSkinConditions",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "medications",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "healthConditions",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "topicalSteroidUse",
+        "reason": "not asked by the existing questionnaire; limits assessment of perioral patterns"
+      },
+      {
+        "field": "symptomDuration",
+        "reason": "not asked; mark age and resolution cannot be estimated"
+      },
+      {
+        "field": "recentSunExposure",
+        "reason": "not asked; recent exposure changes apparent pigmentation"
+      },
+      {
+        "field": "email, location, name, phoneNumber, referralSource",
+        "reason": "identifying answer, deliberately not carried into the report"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "central_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.883,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5208333333333334,
+            0.665,
+            0.575,
+            0.691875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.453,
+        "segmentation": 0.363,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 88% of the subregion affected",
+          "redness 4.8 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F002",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "left_eyebrow_region",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 3,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.34833333333333333,
+            0.406875,
+            0.36083333333333334,
+            0.4125
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.3425,
+            0.430625,
+            0.35083333333333333,
+            0.435625
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.3275,
+            0.436875,
+            0.335,
+            0.4425
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.626,
+        "segmentation": 0.532,
+        "classification": 0.5,
+        "localization": 0.413,
+        "cross_view": 0.25,
+        "projection": 0.413
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "mild",
+        "basis": [
+          "3 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.7",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F003",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "other",
+      "subregion_id": "left_facial_side",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 1.0,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.5783333333333334,
+            0.504375,
+            0.6116666666666667,
+            0.5475
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.541,
+        "segmentation": 0.433,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 100% of the subregion affected",
+          "redness 6.2 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Seen only in the left profile view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F004",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_lower_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.919,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6491666666666667,
+            0.568125,
+            0.715,
+            0.6175
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.489,
+        "segmentation": 0.391,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 92% of the subregion affected",
+          "redness 5.4 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F005",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "left_lower_eyelid",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.36916666666666664,
+            0.49875,
+            0.39166666666666666,
+            0.504375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.569,
+        "segmentation": 0.483,
+        "classification": 0.38,
+        "localization": 0.638,
+        "cross_view": 0.25,
+        "projection": 0.638
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Fine linear vessels need more resolution than this pipeline assumes."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F006",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_malar",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.706,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6991666666666667,
+            0.48625,
+            0.7533333333333333,
+            0.530625
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.442,
+        "segmentation": 0.353,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 71% of the subregion affected",
+          "redness 4.7 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F007",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "left_mandibular",
+      "source_views": [
+        "front",
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.829,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6975,
+            0.5475,
+            0.7416666666666667,
+            0.59375
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.5716666666666667,
+            0.585625,
+            0.6066666666666667,
+            0.623125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.488,
+        "segmentation": 0.39,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.784,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 83% of the subregion affected",
+          "redness 5.1 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush."
+      ]
+    },
+    {
+      "finding_id": "F008",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "left_mouth_corner",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.3725,
+            0.651875,
+            0.38083333333333336,
+            0.660625
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.617,
+        "segmentation": 0.524,
+        "classification": 0.5,
+        "localization": 0.664,
+        "cross_view": 0.25,
+        "projection": 0.664
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 8.2",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F009",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_ala",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.891,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5966666666666667,
+            0.545,
+            0.6291666666666667,
+            0.569375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.575,
+        "segmentation": 0.46,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 89% of the subregion affected",
+          "redness 6.8 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F010",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "left_nasolabial_fold",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.965,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6066666666666667,
+            0.575,
+            0.6441666666666667,
+            0.603125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.479,
+        "segmentation": 0.383,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 96% of the subregion affected",
+          "redness 5.2 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F011",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "left_temple",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.999,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.5708333333333333,
+            0.44125,
+            0.5983333333333334,
+            0.470625
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.543,
+        "segmentation": 0.434,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 100% of the subregion affected",
+          "redness 6.3 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F012",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "left_temple",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.5741666666666667,
+            0.44625,
+            0.5883333333333334,
+            0.458125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.564,
+        "segmentation": 0.479,
+        "classification": 0.5,
+        "localization": 0.58,
+        "cross_view": 0.25,
+        "projection": 0.58
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.1",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F013",
+      "ontology_id": "uneven_pigmentation",
+      "display_name": "Uneven pigmentation",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "left_upper_eyelid",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.261,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.36333333333333334,
+            0.46,
+            0.39166666666666666,
+            0.47125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.352,
+        "segmentation": 0.247,
+        "classification": 0.4,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "mild",
+        "basis": [
+          "about 26% of the subregion affected",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "A confluent, symmetric patch would favour this."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "Discrete marks at prior lesion sites would favour this."
+        }
+      ],
+      "limitations": [
+        "Highly sensitive to lighting uniformity, which this prototype measures but cannot correct.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F014",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "lower_lip_area",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.579,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5275,
+            0.65625,
+            0.5716666666666667,
+            0.6725
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.471,
+        "segmentation": 0.376,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 58% of the subregion affected",
+          "redness 5.1 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F015",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "lower_lip_area",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5383333333333333,
+            0.664375,
+            0.5475,
+            0.668125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.556,
+        "segmentation": 0.472,
+        "classification": 0.5,
+        "localization": 0.601,
+        "cross_view": null,
+        "projection": 0.601
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F016",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_bridge",
+      "source_views": [
+        "left_profile",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.2475,
+            0.486875,
+            0.255,
+            0.494375
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.7041666666666667,
+            0.439375,
+            0.7116666666666667,
+            0.451875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.557,
+        "segmentation": 0.474,
+        "classification": 0.38,
+        "localization": 0.493,
+        "cross_view": 0.9,
+        "projection": 0.493
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Fine linear vessels need more resolution than this pipeline assumes."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F017",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "right_eyebrow_region",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.42583333333333334,
+            0.38875,
+            0.43833333333333335,
+            0.393125
+          ]
+        },
+        {
+          "view_id": "front",
+          "box": [
+            0.4525,
+            0.391875,
+            0.48083333333333333,
+            0.4075
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.605,
+        "segmentation": 0.514,
+        "classification": 0.5,
+        "localization": 0.331,
+        "cross_view": 0.25,
+        "projection": 0.331
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "2 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.6",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F018",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "right_eyebrow_region",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4608333333333333,
+            0.3975,
+            0.47833333333333333,
+            0.406875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.543,
+        "segmentation": 0.461,
+        "classification": 0.38,
+        "localization": 0.158,
+        "cross_view": 0.25,
+        "projection": 0.158
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Fine linear vessels need more resolution than this pipeline assumes."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F019",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "right_jawline",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.946,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.4875,
+            0.64375,
+            0.5341666666666667,
+            0.675
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.46,
+        "segmentation": 0.368,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 95% of the subregion affected",
+          "redness 4.9 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F020",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "right_jawline",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.48333333333333334,
+            0.6575,
+            0.49083333333333334,
+            0.661875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.545,
+        "segmentation": 0.463,
+        "classification": 0.5,
+        "localization": 0.268,
+        "cross_view": 0.25,
+        "projection": 0.268
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 6.8",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F021",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_lower_eyelid",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.974,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.57,
+            0.468125,
+            0.5975,
+            0.478125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.579,
+        "segmentation": 0.463,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 97% of the subregion affected",
+          "redness 6.9 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F022",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_lower_eyelid",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.415,
+            0.458125,
+            0.42916666666666664,
+            0.466875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.555,
+        "segmentation": 0.472,
+        "classification": 0.38,
+        "localization": 0.04,
+        "cross_view": 0.25,
+        "projection": 0.04
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Fine linear vessels need more resolution than this pipeline assumes."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F023",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "right_mouth_corner",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4475,
+            0.615625,
+            0.4608333333333333,
+            0.624375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.589,
+        "segmentation": 0.501,
+        "classification": 0.5,
+        "localization": 0.582,
+        "cross_view": 0.25,
+        "projection": 0.582
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.6",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F024",
+      "ontology_id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "right_mouth_corner",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.586,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6175,
+            0.61875,
+            0.6366666666666667,
+            0.638125
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.616,
+        "segmentation": 0.432,
+        "classification": 0.36,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 59% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "An ill-defined erythematous patch with scale would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in sebaceous zones would favour this."
+        }
+      ],
+      "limitations": [
+        "Visually indistinguishable from powder or product residue in many photographs.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F025",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_ala",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.49166666666666664,
+            0.53875,
+            0.5116666666666667,
+            0.555
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.617,
+        "segmentation": 0.524,
+        "classification": 0.38,
+        "localization": 0.249,
+        "cross_view": 0.25,
+        "projection": 0.249
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Fine linear vessels need more resolution than this pipeline assumes."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F026",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.482,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6291666666666667,
+            0.53125,
+            0.6566666666666666,
+            0.551875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.511,
+        "segmentation": 0.409,
+        "classification": 0.52,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 48% of the subregion affected",
+          "redness 5.7 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F027",
+      "ontology_id": "open_comedone_like",
+      "display_name": "Open-comedone-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "comedone",
+      "possible_condition_ids": [
+        "acne_vulgaris_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6333333333333333,
+            0.55125,
+            0.6391666666666667,
+            0.55625
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.547,
+        "segmentation": 0.465,
+        "classification": 0.42,
+        "localization": 0.251,
+        "cross_view": 0.25,
+        "projection": 0.251
+      },
+      "severity": {
+        "scale_id": "acne_lesion_count_v0",
+        "label": "minimal",
+        "basis": [
+          "1 lesions in this subregion",
+          "1 affected subregions in total"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "primaryConcern is acne_breakouts",
+        "acneSeverity reported as moderate"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Sebaceous filaments in alar and nasal skin read as open comedones at this resolution."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Any small dark speck — debris, a hair follicle in shadow — looks the same."
+        }
+      ],
+      "limitations": [
+        "Hard to separate from normal sebaceous filaments at consumer camera resolution.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F028",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.47333333333333333,
+            0.510625,
+            0.49,
+            0.525
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.604,
+        "segmentation": 0.514,
+        "classification": 0.5,
+        "localization": 0.233,
+        "cross_view": 0.25,
+        "projection": 0.233
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 8.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F029",
+      "ontology_id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "right_temple",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.716,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.38166666666666665,
+            0.42875,
+            0.4041666666666667,
+            0.459375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.69,
+        "segmentation": 0.483,
+        "classification": 0.36,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 72% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "An ill-defined erythematous patch with scale would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in sebaceous zones would favour this."
+        }
+      ],
+      "limitations": [
+        "Visually indistinguishable from powder or product residue in many photographs.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F030",
+      "ontology_id": "periorbital_hyperpigmentation",
+      "display_name": "Periorbital hyperpigmentation-like darkening",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_under_eye",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5625,
+            0.483125,
+            0.6033333333333334,
+            0.51375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.525,
+        "segmentation": null,
+        "classification": 0.3,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "not_assessed",
+        "basis": [
+          "neither an area nor a count was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Shadow, visible vasculature and volume loss all produce the same darkening."
+        }
+      ],
+      "limitations": [
+        "Shadow and pigment are very difficult to separate photographically; lighting alone can create or erase this finding.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F031",
+      "ontology_id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_under_eye",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.951,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4225,
+            0.48375,
+            0.47333333333333333,
+            0.521875
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.72,
+        "segmentation": 0.504,
+        "classification": 0.36,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 95% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "An ill-defined erythematous patch with scale would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in sebaceous zones would favour this."
+        }
+      ],
+      "limitations": [
+        "Visually indistinguishable from powder or product residue in many photographs.",
+        "The views that covered this subregion did not agree.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F032",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_upper_cheek",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5566666666666666,
+            0.503125,
+            0.5633333333333334,
+            0.5075
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.63,
+        "segmentation": 0.536,
+        "classification": 0.5,
+        "localization": 0.38,
+        "cross_view": 0.25,
+        "projection": 0.38
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 8.5",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F033",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_upper_eyelid",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5783333333333334,
+            0.438125,
+            0.5925,
+            0.4425
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.658,
+        "segmentation": 0.56,
+        "classification": 0.5,
+        "localization": 0.719,
+        "cross_view": 0.25,
+        "projection": 0.719
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 9.2",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "The views that covered this subregion did not agree.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F034",
+      "ontology_id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "forehead",
+      "subregion_id": "upper_forehead",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.753,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5091666666666667,
+            0.32625,
+            0.5966666666666667,
+            0.3725
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.708,
+        "segmentation": 0.496,
+        "classification": 0.36,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 75% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "An ill-defined erythematous patch with scale would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in sebaceous zones would favour this."
+        }
+      ],
+      "limitations": [
+        "Visually indistinguishable from powder or product residue in many photographs.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F035",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "upper_lip_area",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5408333333333334,
+            0.58,
+            0.5508333333333333,
+            0.584375
+          ]
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.572,
+        "segmentation": 0.486,
+        "classification": 0.5,
+        "localization": 0.603,
+        "cross_view": null,
+        "projection": 0.603
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 7.3",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    }
+  ],
+  "unassessed_subregions": [
+    {
+      "subregion_id": "left_ear",
+      "reason": "Outside the face mesh. Anchored just behind the left tragion; usually obscured by hair."
+    },
+    {
+      "subregion_id": "right_ear",
+      "reason": "Outside the face mesh. Anchored just behind the right tragion; usually obscured by hair."
+    },
+    {
+      "subregion_id": "neck",
+      "reason": "Only assessable if an optional photograph includes the neck."
+    }
+  ],
+  "escalation_flags": [
+    {
+      "code": "marked_severity",
+      "message": "10 finding(s) reached the highest label on their prototype scale. That is a reason to have this looked at in person, not a diagnosis."
+    }
+  ],
+  "disclaimer": "This is an educational visual-analysis prototype, not a medical diagnostic device. It describes what is visible in photographs. It does not diagnose, and it does not give treatment or medication advice. A clinician should review anything that concerns you."
+}

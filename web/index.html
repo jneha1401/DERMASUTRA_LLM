@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dermasutra · Skin analysis results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Dermasutra <em>skin analysis results</em></div>
+  <div class="top-right">
+    <div class="privacy" title="Photographs are processed by the analysis pipeline, not by this page. This page only renders the structured report.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>
+      No photographs are loaded by this page
+    </div>
+    <button class="btn" id="printBtn" type="button">Export report (PDF)</button>
+    <button class="btn ghost" id="jsonBtn" type="button">Download JSON</button>
+  </div>
+</header>
+
+<p class="banner sample" id="sampleBanner" hidden></p>
+<p class="banner warn" id="versionWarning" hidden></p>
+<p class="banner warn" id="regionWarning" hidden></p>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">Visual assessment</p>
+    <h1>What is visible in your photographs</h1>
+    <p class="lede">This page describes <em>visible findings</em> — what the photographs show — and, where the
+      evidence supports it, the conditions those findings could be associated with. It does not diagnose.
+      Findings observed in the images, answers you gave in the questionnaire, and model-generated labels are
+      kept apart throughout, and anything that could not be assessed reliably says so.</p>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <!-- A. Overview -->
+  <section class="block" id="overviewSection">
+    <h2>Overview</h2>
+    <div id="overview"></div>
+  </section>
+
+  <!-- B. Interactive 3D face -->
+  <section class="block" id="mapSection">
+    <div class="block-head">
+      <div>
+        <h2>Finding map</h2>
+        <p class="sub">Drag to rotate, scroll to zoom, right-drag to pan. Click a marker for the full detail of
+          that finding. Solid markers are localized findings; soft patches are diffuse ones; dashed outlines are
+          low-confidence or could not be assessed.</p>
+      </div>
+      <span class="count" id="visibleCount"></span>
+    </div>
+
+    <div class="map-grid">
+      <div class="stage" id="stage">
+        <canvas id="scene"></canvas>
+        <div class="fallback" id="fallback"></div>
+        <div class="views" id="viewButtons">
+          <button type="button" data-az="-72">Right profile</button>
+          <button type="button" data-az="0" class="on">Front</button>
+          <button type="button" data-az="36">Three-quarter</button>
+          <button type="button" data-az="72">Left profile</button>
+        </div>
+        <button class="btn ghost tiny" id="resetView" type="button">Reset view</button>
+        <div class="tip" id="tip" hidden></div>
+        <p class="orient"><span>subject's right</span><span>subject's left</span></p>
+      </div>
+
+      <aside class="side">
+        <h3>Categories</h3>
+        <div class="legend" id="legend"></div>
+
+        <h3>Filters</h3>
+        <label class="field">
+          <span>Minimum severity</span>
+          <select id="severityFilter">
+            <option value="any">Show all</option>
+            <option value="minimal">Minimal and above</option>
+            <option value="mild">Mild and above</option>
+            <option value="moderate">Moderate and above</option>
+            <option value="marked">Marked only</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="uncertainToggle" checked>
+          <span>Include low-confidence and unassessable findings</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="boundaryToggle">
+          <span>Show anatomical subregion boundaries</span>
+        </label>
+
+        <p class="stock">The head is a standardised stock mesh with no skin of its own — <strong>not a
+          reconstruction of your face</strong>. Three photographs do not determine a personal face shape, and
+          nothing here attempts to. Each marker sits at the anatomical point its finding was assigned to, with
+          the subject's own left and right preserved.</p>
+        <p class="banner warn inline" id="unplaceable" hidden></p>
+        <p class="banner warn inline" id="fallbackNote" hidden></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- D. Individual finding details -->
+  <section class="block" id="detailSection">
+    <h2>Finding detail</h2>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <!-- C. Anatomical region breakdown -->
+  <section class="block">
+    <h2>Anatomical breakdown</h2>
+    <div class="table-wrap" id="regionTable"></div>
+  </section>
+
+  <!-- E. Condition summaries -->
+  <section class="block">
+    <h2>Category summaries</h2>
+    <div class="summaries" id="summaries"></div>
+  </section>
+
+  <!-- Image quality and views -->
+  <section class="block">
+    <h2>Photographs and quality</h2>
+    <div class="views-grid" id="views"></div>
+  </section>
+
+  <!-- Questionnaire context -->
+  <section class="block">
+    <h2>Questionnaire context</h2>
+    <div id="questionnaire"></div>
+  </section>
+
+  <!-- Safety -->
+  <section class="block safety">
+    <h2>Safety and limitations</h2>
+    <div id="safety"></div>
+  </section>
+</main>
+
+<div class="print-only" id="printBlock">
+  <h2>Finding map as displayed</h2>
+  <div id="printShot"></div>
+  <p id="printStamp"></p>
+</div>
+
+<footer>
+  Educational visual-analysis prototype. Not a medical device, not a diagnosis, and no treatment or medication
+  advice. Wording is deliberate: "visible finding", "appearance consistent with", "possible association",
+  "could not assess reliably".
+  <br>3D head derived from the MakeHuman base mesh (CC0) — see <code>vendor/head/ATTRIBUTION.md</code>.
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

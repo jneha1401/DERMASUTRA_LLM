@@ -1,0 +1,646 @@
+{
+  "schema": "dermasutra.skin_analysis_report",
+  "report_version": "1.0.0",
+  "ontology_version": "0.1.0",
+  "region_map_version": "0.1.0",
+  "data_status": "sample",
+  "data_status_note": "Illustrative fixture used to develop and demonstrate this page. Every number below was written by hand. No model produced it, and nothing here describes a real person's skin.",
+  "coordinate_space": "normalized_view",
+  "coordinate_space_note": "Bounding boxes are [x0, y0, x1, y1] as fractions of the source view's cropped, aligned frame. They are not pixel values and not mesh coordinates.",
+  "assessment_date": "2026-11-29",
+  "subject_ref": "sample-subject-01",
+  "pipeline": {
+    "face_landmarker": null,
+    "detector": null,
+    "segmenter": null,
+    "note": "No model is wired up to this page yet. A real report fills these in."
+  },
+  "views": [
+    {
+      "view_id": "front",
+      "label": "Frontal",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": { "yaw_deg": 2.0, "pitch_deg": -1.5, "roll_deg": 0.5 },
+      "quality": {
+        "status": "usable",
+        "checks": {
+          "sharpness": "pass",
+          "exposure": "pass",
+          "lighting_uniformity": "warn",
+          "strong_shadows": "warn",
+          "face_visibility": "pass",
+          "occlusion": "pass",
+          "resolution": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [
+          "Lighting falls off towards the subject's right side. Redness and pigmentation readings on that side carry lower confidence.",
+          "A soft shadow sits under the orbital rims. Under-eye darkening cannot be separated from shadow in this capture."
+        ]
+      }
+    },
+    {
+      "view_id": "left_profile",
+      "label": "Left profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": { "yaw_deg": 71.0, "pitch_deg": -2.0, "roll_deg": 1.0 },
+      "quality": {
+        "status": "usable",
+        "checks": {
+          "sharpness": "pass",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "face_visibility": "pass",
+          "occlusion": "warn",
+          "resolution": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [
+          "Hair covers the left temple and the left ear. Those regions were not assessed."
+        ]
+      }
+    },
+    {
+      "view_id": "right_profile",
+      "label": "Right profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": { "yaw_deg": -58.0, "pitch_deg": -8.0, "roll_deg": -2.0 },
+      "quality": {
+        "status": "degraded",
+        "checks": {
+          "sharpness": "warn",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "face_visibility": "pass",
+          "occlusion": "pass",
+          "resolution": "pass",
+          "orientation_matches_requested_view": "warn",
+          "compression": "pass"
+        },
+        "messages": [
+          "Mild motion blur. Small lesions and fine vessels on the right side may have been missed.",
+          "The head is tilted down by about 8 degrees, so the right jawline is foreshortened and its area estimates are unreliable."
+        ]
+      }
+    }
+  ],
+  "image_quality_overall": {
+    "status": "usable_with_limitations",
+    "blocking_issues": [],
+    "warnings": [
+      "One of three views is degraded (right profile: mild motion blur).",
+      "Uneven lighting on the frontal view.",
+      "Hair occludes the left temple and left ear."
+    ]
+  },
+  "llm_interpretation": {
+    "used": false,
+    "model": null,
+    "summary": null,
+    "note": "Optional summarisation was not run for this report. Everything shown comes from the structured pipeline output."
+  },
+  "questionnaire_context": {
+    "source": "existing_questionnaire",
+    "source_note": "Read-only. Field names are the existing questionnaire's own; no question was added, reworded or re-scored for this page.",
+    "completed": true,
+    "respondent_label": "Ananya (sample)",
+    "mapped": [
+      { "field": "primaryConcern", "value": "acne_breakouts", "relevance": "Names the concern the user came with. Does not confirm any visual finding." },
+      { "field": "acneLocation", "value": ["cheeks", "jawline_chin"], "relevance": "User-reported distribution. Compared against the detected distribution, never substituted for it." },
+      { "field": "acneSeverity", "value": "moderate", "relevance": "User-reported severity, kept separate from the lesion-count estimate." },
+      { "field": "currentSymptoms", "value": ["redness", "flaking"], "relevance": "Supports erythema and scaling findings as reported context." },
+      { "field": "skinReactivity", "value": "sometimes_reacts", "relevance": "Raises irritant and contact reactions among the differentials." },
+      { "field": "skincareTriggers", "value": ["new_products", "exfoliating_acids"], "relevance": "Acid use is a plausible contributor to scaling and redness." },
+      { "field": "sunscreenUsage", "value": "daily_once", "relevance": "Relevant to pigmentation persistence." },
+      { "field": "climate", "value": "hot_humid", "relevance": "Context for sebum-related shine." }
+    ],
+    "missing": [
+      { "field": "existingSkinConditions", "reason": "answered none; no prior diagnosis available to weigh" },
+      { "field": "topicalSteroidUse", "reason": "not asked by the existing questionnaire; limits assessment of perioral patterns" },
+      { "field": "symptomDuration", "reason": "not asked; mark age and resolution cannot be estimated" }
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "ontology_id": "pustule_like",
+      "display_name": "Pustule-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "pustule",
+      "possible_condition_ids": ["acne_vulgaris_pattern", "folliculitis_like_pattern"],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_central_cheek",
+      "source_views": ["front", "left_profile"],
+      "distribution": "localized",
+      "count": 3,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.612, 0.498, 0.641, 0.527] },
+        { "view_id": "left_profile", "box": [0.402, 0.491, 0.436, 0.526] }
+      ],
+      "segmentation_reference": "mask_F001",
+      "confidences": {
+        "detection": 0.88,
+        "segmentation": 0.74,
+        "classification": 0.79,
+        "localization": 0.91,
+        "cross_view": 0.83,
+        "projection": 0.86
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "moderate", "basis": ["3 inflammatory lesions in this subregion", "2 further affected subregions", "no nodular lesions"] },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": ["acneLocation includes cheeks", "primaryConcern is acne_breakouts"],
+      "differentials": [
+        { "ontology_id": "folliculitis_like_pattern", "note": "Monomorphic follicular pustules would favour this instead." }
+      ],
+      "limitations": ["Specular glare on an oily surface can imitate a pustule centre."]
+    },
+    {
+      "finding_id": "F002",
+      "ontology_id": "papule_like",
+      "display_name": "Papule-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "papule",
+      "possible_condition_ids": ["acne_vulgaris_pattern"],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "left_jawline",
+      "source_views": ["front", "left_profile"],
+      "distribution": "localized",
+      "count": 4,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "left_profile", "box": [0.455, 0.686, 0.498, 0.731] }
+      ],
+      "segmentation_reference": "mask_F002",
+      "confidences": {
+        "detection": 0.84,
+        "segmentation": 0.70,
+        "classification": 0.76,
+        "localization": 0.87,
+        "cross_view": 0.78,
+        "projection": 0.81
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "moderate", "basis": ["4 inflammatory lesions along the jawline", "jawline distribution"] },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": ["acneLocation includes jawline_chin"],
+      "differentials": [
+        { "ontology_id": "folliculitis_like_pattern", "note": "Jawline-only monomorphic papules can be mechanical or follicular." }
+      ],
+      "limitations": ["A papule is a morphology, not a diagnosis."]
+    },
+    {
+      "finding_id": "F003",
+      "ontology_id": "papule_like",
+      "display_name": "Papule-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "papule",
+      "possible_condition_ids": ["acne_vulgaris_pattern"],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "right_jawline",
+      "source_views": ["right_profile"],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "right_profile", "box": [0.531, 0.702, 0.569, 0.741] }
+      ],
+      "segmentation_reference": "mask_F003",
+      "confidences": {
+        "detection": 0.66,
+        "segmentation": 0.52,
+        "classification": 0.61,
+        "localization": 0.64,
+        "cross_view": null,
+        "projection": 0.58
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "mild", "basis": ["2 lesions", "seen in one view only"] },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": ["acneLocation includes jawline_chin"],
+      "differentials": [],
+      "limitations": [
+        "Seen only in the degraded right-profile view, so there is no cross-view confirmation.",
+        "Downward head tilt foreshortens this subregion; the count may be low."
+      ]
+    },
+    {
+      "finding_id": "F004",
+      "ontology_id": "closed_comedone_like",
+      "display_name": "Closed-comedone-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "comedone",
+      "possible_condition_ids": ["acne_vulgaris_pattern"],
+      "anatomical_region_id": "forehead",
+      "subregion_id": "central_forehead",
+      "source_views": ["front"],
+      "distribution": "localized",
+      "count": 8,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.441, 0.192, 0.566, 0.268] }
+      ],
+      "segmentation_reference": "mask_F004",
+      "confidences": {
+        "detection": 0.81,
+        "segmentation": 0.63,
+        "classification": 0.69,
+        "localization": 0.93,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "mild", "basis": ["8 non-inflammatory lesions", "single region", "no inflammatory lesions here"] },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        { "ontology_id": "unclassified_lesion", "note": "Milia look identical at this resolution." }
+      ],
+      "limitations": ["Closed comedones and milia cannot be separated photographically."]
+    },
+    {
+      "finding_id": "F005",
+      "ontology_id": "open_comedone_like",
+      "display_name": "Open-comedone-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "comedone",
+      "possible_condition_ids": ["acne_vulgaris_pattern"],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_ala",
+      "source_views": ["front", "left_profile"],
+      "distribution": "localized",
+      "count": 5,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.527, 0.566, 0.561, 0.597] }
+      ],
+      "segmentation_reference": "mask_F005",
+      "confidences": {
+        "detection": 0.77,
+        "segmentation": 0.68,
+        "classification": 0.58,
+        "localization": 0.89,
+        "cross_view": 0.72,
+        "projection": 0.84
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "mild", "basis": ["5 non-inflammatory lesions in a sebaceous site"] },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        { "ontology_id": "enlarged_pores", "note": "Sebaceous filaments in alar skin are frequently read as open comedones." }
+      ],
+      "limitations": ["Classification confidence is low; the alternative reading is normal sebaceous filaments."]
+    },
+    {
+      "finding_id": "F006",
+      "ontology_id": "acne_vulgaris_pattern",
+      "display_name": "Appearance consistent with an acne vulgaris pattern",
+      "finding_type": "possible_condition",
+      "category_id": "acne",
+      "morphology_id": "mixed",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": null,
+      "source_views": ["front", "left_profile", "right_profile"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": null,
+      "bounding_boxes": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": null,
+        "segmentation": null,
+        "classification": 0.72,
+        "localization": 0.8,
+        "cross_view": 0.8,
+        "projection": null
+      },
+      "severity": { "scale_id": "acne_lesion_count_v0", "label": "moderate", "basis": ["comedones and inflammatory lesions both present", "4 affected subregions", "no nodular lesions", "no visible scarring"] },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": ["primaryConcern is acne_breakouts", "acneSeverity reported as moderate"],
+      "differentials": [
+        { "ontology_id": "folliculitis_like_pattern", "note": "Would be favoured if the lesions were monomorphic and comedones absent." },
+        { "ontology_id": "rosacea_like_pattern", "note": "Would be favoured by centrofacial erythema with no comedones." }
+      ],
+      "limitations": [
+        "A pattern-level impression drawn across views, not a diagnosis.",
+        "The user-reported severity and the lesion-count estimate agree here. They are two separate pieces of evidence and are not combined."
+      ]
+    },
+    {
+      "finding_id": "F007",
+      "ontology_id": "post_inflammatory_hyperpigmentation",
+      "display_name": "Post-inflammatory-hyperpigmentation-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_lower_cheek",
+      "source_views": ["front", "left_profile"],
+      "distribution": "localized",
+      "count": 6,
+      "area_fraction": 0.09,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.598, 0.553, 0.672, 0.641] }
+      ],
+      "segmentation_reference": "mask_F007",
+      "confidences": {
+        "detection": 0.85,
+        "segmentation": 0.77,
+        "classification": 0.8,
+        "localization": 0.88,
+        "cross_view": 0.81,
+        "projection": 0.84
+      },
+      "severity": { "scale_id": "pigment_area_contrast_v0", "label": "mild", "basis": ["about 9% of the subregion affected", "moderate lightness contrast", "discrete rather than confluent"] },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": ["currentConcerns includes post_acne_marks"],
+      "differentials": [
+        { "ontology_id": "melasma_like_pigmentation", "note": "Confluent, symmetric involvement would favour this instead." },
+        { "ontology_id": "solar_lentigo_like", "note": "Sharply defined uniform macules in sun-exposed sites would favour this." }
+      ],
+      "limitations": ["Mark age cannot be read from one photograph, so no claim is made about how it will change."]
+    },
+    {
+      "finding_id": "F008",
+      "ontology_id": "melasma_like_pigmentation",
+      "display_name": "Melasma-like pigmentation",
+      "finding_type": "possible_condition",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_malar",
+      "source_views": ["front", "right_profile"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.34,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.258, 0.431, 0.372, 0.549] }
+      ],
+      "segmentation_reference": "mask_F008",
+      "confidences": {
+        "detection": 0.71,
+        "segmentation": 0.66,
+        "classification": 0.49,
+        "localization": 0.83,
+        "cross_view": 0.61,
+        "projection": 0.79
+      },
+      "severity": { "scale_id": "pigment_area_contrast_v0", "label": "mild", "basis": ["about 34% of the subregion affected", "low lightness contrast", "symmetry could not be confirmed"] },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": ["currentConcerns includes pigmentation_dark_spots"],
+      "differentials": [
+        { "ontology_id": "post_inflammatory_hyperpigmentation", "note": "Merging discrete post-acne marks can read as a patch." },
+        { "ontology_id": "uneven_pigmentation", "note": "Uneven lighting on this side can produce the same signal." }
+      ],
+      "limitations": [
+        "Lighting falls off on this side of the frontal view, which inflates apparent pigmentation.",
+        "The matching left malar region was not assessed, so the symmetry that this pattern depends on is unconfirmed.",
+        "Epidermal and dermal melasma cannot be separated from RGB photographs."
+      ]
+    },
+    {
+      "finding_id": "F009",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": ["rosacea_like_pattern"],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_malar",
+      "source_views": ["front", "left_profile"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.46,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.615, 0.425, 0.741, 0.552] }
+      ],
+      "segmentation_reference": "mask_F009",
+      "confidences": {
+        "detection": 0.79,
+        "segmentation": 0.72,
+        "classification": 0.64,
+        "localization": 0.85,
+        "cross_view": 0.76,
+        "projection": 0.82
+      },
+      "severity": { "scale_id": "erythema_extent_v0", "label": "mild", "basis": ["about 46% of the subregion affected", "low redness intensity", "no visible vessels resolved"] },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": ["currentSymptoms includes redness", "skincareTriggers include exfoliating_acids"],
+      "differentials": [
+        { "ontology_id": "rosacea_like_pattern", "note": "Centrofacial distribution without comedones would favour this." },
+        { "ontology_id": "eczematous_patch", "note": "Erythema with scale and an ill-defined border would favour this." }
+      ],
+      "limitations": ["One photograph cannot separate fixed redness from a transient flush."]
+    },
+    {
+      "finding_id": "F010",
+      "ontology_id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": ["eczematous_patch", "seborrhoeic_dermatitis_like"],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "right_nasolabial_fold",
+      "source_views": ["front", "right_profile"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.28,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.412, 0.588, 0.468, 0.662] }
+      ],
+      "segmentation_reference": "mask_F010",
+      "confidences": {
+        "detection": 0.73,
+        "segmentation": 0.59,
+        "classification": 0.55,
+        "localization": 0.86,
+        "cross_view": 0.68,
+        "projection": 0.8
+      },
+      "severity": { "scale_id": "eczema_extent_v0", "label": "mild", "basis": ["one subregion affected", "visible scaling", "mild erythema", "no crusting", "user reports flaking"] },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": ["currentSymptoms includes flaking"],
+      "differentials": [
+        { "ontology_id": "seborrhoeic_dermatitis_like", "note": "Greasy scale in brow and nasolabial sites together would favour this." },
+        { "ontology_id": "eczematous_patch", "note": "An ill-defined erythematous patch with scale would favour this." }
+      ],
+      "limitations": ["Scale and powder or product residue look the same in a photograph."]
+    },
+    {
+      "finding_id": "F011",
+      "ontology_id": "sebum_shine",
+      "display_name": "Sebum-related surface shine",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_tip",
+      "source_views": ["front"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.62,
+      "bounding_boxes": [
+        { "view_id": "front", "box": [0.468, 0.503, 0.534, 0.567] }
+      ],
+      "segmentation_reference": "mask_F011",
+      "confidences": {
+        "detection": 0.8,
+        "segmentation": 0.71,
+        "classification": 0.74,
+        "localization": 0.94,
+        "cross_view": null,
+        "projection": 0.91
+      },
+      "severity": { "scale_id": "not_applicable", "label": "not_assessed", "basis": [] },
+      "status": "tentative",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": ["feelAfterCleansing is oily_t_zone", "climate is hot_humid"],
+      "differentials": [],
+      "limitations": ["This is an observation about the photograph's surface reflection, not a measurement of sebum production."]
+    },
+    {
+      "finding_id": "F012",
+      "ontology_id": "enlarged_pores",
+      "display_name": "Enlarged follicular openings",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_upper_cheek",
+      "source_views": ["front", "left_profile"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.41,
+      "bounding_boxes": [
+        { "view_id": "left_profile", "box": [0.361, 0.428, 0.449, 0.517] }
+      ],
+      "segmentation_reference": "mask_F012",
+      "confidences": {
+        "detection": 0.68,
+        "segmentation": 0.54,
+        "classification": 0.63,
+        "localization": 0.84,
+        "cross_view": 0.7,
+        "projection": 0.8
+      },
+      "severity": { "scale_id": "not_applicable", "label": "not_assessed", "basis": [] },
+      "status": "tentative",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        { "ontology_id": "atrophic_scar_like", "note": "Shallow atrophic scars and enlarged pores overlap under flat lighting." }
+      ],
+      "limitations": ["Apparent pore size tracks resolution and sharpening as much as skin."]
+    },
+    {
+      "finding_id": "F013",
+      "ontology_id": "periorbital_hyperpigmentation",
+      "display_name": "Periorbital hyperpigmentation-like darkening",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "left_under_eye",
+      "source_views": ["front"],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": null,
+      "bounding_boxes": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": null,
+        "segmentation": null,
+        "classification": null,
+        "localization": 0.88,
+        "cross_view": null,
+        "projection": 0.85
+      },
+      "severity": { "scale_id": "pigment_area_contrast_v0", "label": "not_assessed", "basis": [] },
+      "status": "unable_to_assess",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [],
+      "limitations": [
+        "A soft shadow sits under the orbital rim in the only view that covers this subregion.",
+        "Shadow and pigment cannot be separated here. Re-capture with even, frontal, diffuse light."
+      ]
+    },
+    {
+      "finding_id": "F014",
+      "ontology_id": "unclassified_lesion",
+      "display_name": "Lesion present, classification uncertain",
+      "finding_type": "visual_morphology",
+      "category_id": "other",
+      "morphology_id": "unspecified",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "right_temple",
+      "source_views": ["right_profile"],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        { "view_id": "right_profile", "box": [0.244, 0.311, 0.279, 0.349] }
+      ],
+      "segmentation_reference": "mask_F014",
+      "confidences": {
+        "detection": 0.61,
+        "segmentation": 0.44,
+        "classification": 0.21,
+        "localization": 0.72,
+        "cross_view": null,
+        "projection": 0.68
+      },
+      "severity": { "scale_id": "not_applicable", "label": "not_assessed", "basis": [] },
+      "status": "insufficient_evidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [],
+      "limitations": [
+        "Something here differs from the surrounding skin, but no label reached the reporting threshold.",
+        "Reported so that a visible difference is not silently dropped. It carries no interpretation.",
+        "Motion blur in this view. A sharper right-profile photograph would help."
+      ]
+    }
+  ],
+  "unassessed_subregions": [
+    { "subregion_id": "left_temple", "reason": "Occluded by hair in the left-profile view." },
+    { "subregion_id": "left_ear", "reason": "Occluded by hair." },
+    { "subregion_id": "right_ear", "reason": "Not clearly visible in the right-profile view." },
+    { "subregion_id": "neck", "reason": "No optional photograph included the neck." },
+    { "subregion_id": "right_under_eye", "reason": "Shadow under the orbital rim; same limitation as the left side." },
+    { "subregion_id": "columella", "reason": "Not resolved at the available angle." }
+  ],
+  "escalation_flags": [],
+  "disclaimer": "This is an educational visual-analysis prototype, not a medical diagnostic device. It describes what is visible in photographs. It does not diagnose, and it does not give treatment or medication advice. A clinician should review anything that concerns you."
+}

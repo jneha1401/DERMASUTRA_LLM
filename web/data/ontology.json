@@ -1,0 +1,1143 @@
+{
+  "ontology_version": "0.1.0",
+  "generated_for": "cv_prototype dashboard",
+  "notes": [
+    "Morphology, visible finding, possible condition and severity are separate axes and are not interchangeable.",
+    "An entry being present here is a coverage target, not a claim that it can be identified from ordinary photographs. Read photographs_sufficient on every entry.",
+    "Entries are additive: new ones can be appended without changing the detection pipeline or this dashboard."
+  ],
+  "severity_scales": {
+    "acne_lesion_count_v0": {
+      "display_name": "Acne lesion-count pattern (prototype)",
+      "factors": [
+        "Comedone count",
+        "Inflammatory lesion count",
+        "Distribution across regions",
+        "Nodular or cyst-like lesions present",
+        "Visible scarring"
+      ],
+      "labels": [
+        "minimal",
+        "mild",
+        "moderate",
+        "marked",
+        "not_assessed"
+      ],
+      "validated": false,
+      "limitations": "A count-and-distribution heuristic. Not an IGA, GAGS, Leeds or any other published clinical grade, and not interchangeable with one."
+    },
+    "pigment_area_contrast_v0": {
+      "display_name": "Pigmentation area and contrast (prototype)",
+      "factors": [
+        "Fraction of region affected",
+        "Contrast against surrounding skin in a lightness channel",
+        "Distribution",
+        "Symmetry",
+        "Pattern"
+      ],
+      "labels": [
+        "minimal",
+        "mild",
+        "moderate",
+        "marked",
+        "not_assessed"
+      ],
+      "validated": false,
+      "limitations": "Contrast depends heavily on lighting and camera processing. Depth of pigment (epidermal vs dermal) cannot be derived from RGB photographs."
+    },
+    "eczema_extent_v0": {
+      "display_name": "Eczema-like extent (prototype)",
+      "factors": [
+        "Extent across regions",
+        "Visible erythema",
+        "Scaling",
+        "Crusting",
+        "Questionnaire-reported itch or discomfort, when present"
+      ],
+      "labels": [
+        "minimal",
+        "mild",
+        "moderate",
+        "marked",
+        "not_assessed"
+      ],
+      "validated": false,
+      "limitations": "Not an EASI, SCORAD or POEM score. Itch and discomfort are user-reported, not observed."
+    },
+    "erythema_extent_v0": {
+      "display_name": "Redness extent and intensity (prototype)",
+      "factors": [
+        "Area affected",
+        "Redness intensity in a colour-opponent channel",
+        "Pattern",
+        "Presence of visible vessels"
+      ],
+      "labels": [
+        "minimal",
+        "mild",
+        "moderate",
+        "marked",
+        "not_assessed"
+      ],
+      "validated": false,
+      "limitations": "Flushing is transient and lighting-dependent. A single photograph cannot separate fixed from transient redness."
+    },
+    "not_applicable": {
+      "display_name": "No defensible severity scale",
+      "factors": [],
+      "labels": [
+        "not_assessed"
+      ],
+      "validated": false,
+      "limitations": "No severity estimate is offered for this finding, because no defensible photograph-based scale exists for it in this prototype."
+    }
+  },
+  "categories": [
+    {
+      "id": "acne",
+      "display_name": "Acne and acne-like findings",
+      "color": "#e2725b"
+    },
+    {
+      "id": "pigmentation",
+      "display_name": "Pigmentation and colour change",
+      "color": "#a07a4e"
+    },
+    {
+      "id": "inflammatory",
+      "display_name": "Inflammatory and eczema-like findings",
+      "color": "#c4553d"
+    },
+    {
+      "id": "texture",
+      "display_name": "Texture and surface",
+      "color": "#6f7b8c"
+    },
+    {
+      "id": "scarring",
+      "display_name": "Scarring and skin damage",
+      "color": "#8a6f9e"
+    },
+    {
+      "id": "vascular",
+      "display_name": "Redness and vascular findings",
+      "color": "#cf4a67"
+    },
+    {
+      "id": "other",
+      "display_name": "Other visible findings",
+      "color": "#5b8a72"
+    }
+  ],
+  "entries": [
+    {
+      "id": "open_comedone_like",
+      "display_name": "Open-comedone-like lesion",
+      "parent_id": "acne_non_inflammatory",
+      "category_id": "acne",
+      "entry_type": "visual_finding",
+      "morphology_type": "comedone",
+      "synonyms": [
+        "blackhead-like lesion"
+      ],
+      "relevant_regions": [
+        "nose",
+        "forehead",
+        "cheeks",
+        "chin_jaw"
+      ],
+      "expected_visual_cues": [
+        "Small dark follicular plug",
+        "Visible follicular opening",
+        "No surrounding erythema"
+      ],
+      "common_confounders": [
+        "Prominent follicular openings",
+        "Sebaceous filaments",
+        "Dirt or residue",
+        "Shadowed pores in oblique light"
+      ],
+      "required_evidence": [
+        "Close focus",
+        "Even lighting",
+        "No makeup over the area"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": true,
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "Hard to separate from normal sebaceous filaments at consumer camera resolution."
+    },
+    {
+      "id": "closed_comedone_like",
+      "display_name": "Closed-comedone-like lesion",
+      "parent_id": "acne_non_inflammatory",
+      "category_id": "acne",
+      "entry_type": "visual_finding",
+      "morphology_type": "comedone",
+      "synonyms": [
+        "whitehead-like lesion"
+      ],
+      "relevant_regions": [
+        "forehead",
+        "cheeks",
+        "chin_jaw",
+        "glabella_brow"
+      ],
+      "expected_visual_cues": [
+        "Small skin-coloured or pale elevation",
+        "No visible opening",
+        "Little or no erythema"
+      ],
+      "common_confounders": [
+        "Milia",
+        "Sebaceous hyperplasia",
+        "Keratosis pilaris-like papules",
+        "Flat warts"
+      ],
+      "required_evidence": [
+        "Oblique as well as frontal view where possible",
+        "Sharp focus"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "Milia and closed comedones can look identical in a photograph."
+    },
+    {
+      "id": "papule_like",
+      "display_name": "Papule-like lesion",
+      "parent_id": "acne_inflammatory",
+      "category_id": "acne",
+      "entry_type": "visual_finding",
+      "morphology_type": "papule",
+      "synonyms": [
+        "inflamed bump"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "chin_jaw",
+        "forehead",
+        "perioral",
+        "nasolabial"
+      ],
+      "expected_visual_cues": [
+        "Raised lesion under about 5 mm",
+        "Surrounding erythema",
+        "No visible pus"
+      ],
+      "common_confounders": [
+        "Folliculitis",
+        "Rosacea papules",
+        "Perioral dermatitis",
+        "Insect bite reaction"
+      ],
+      "required_evidence": [
+        "Sharp focus",
+        "Colour not clipped by exposure"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": true,
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "A papule is a morphology, not a diagnosis. Not every papule is acne."
+    },
+    {
+      "id": "pustule_like",
+      "display_name": "Pustule-like lesion",
+      "parent_id": "acne_inflammatory",
+      "category_id": "acne",
+      "entry_type": "visual_finding",
+      "morphology_type": "pustule",
+      "synonyms": [
+        "pus-topped spot"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "chin_jaw",
+        "forehead",
+        "perioral"
+      ],
+      "expected_visual_cues": [
+        "Raised lesion with a pale or yellow centre",
+        "Erythematous base"
+      ],
+      "common_confounders": [
+        "Bacterial folliculitis",
+        "Fungal folliculitis",
+        "Rosacea pustules",
+        "Pseudofolliculitis after shaving"
+      ],
+      "required_evidence": [
+        "Sharp focus",
+        "No specular glare over the lesion centre"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": true,
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "Glare on an oily surface imitates a pustule centre."
+    },
+    {
+      "id": "nodule_like",
+      "display_name": "Nodule-like lesion",
+      "parent_id": "acne_inflammatory",
+      "category_id": "acne",
+      "entry_type": "visual_finding",
+      "morphology_type": "nodule",
+      "synonyms": [
+        "deep inflammatory lesion"
+      ],
+      "relevant_regions": [
+        "chin_jaw",
+        "cheeks"
+      ],
+      "expected_visual_cues": [
+        "Lesion over about 5 mm",
+        "Deep, firm-looking elevation",
+        "Often dusky erythema"
+      ],
+      "common_confounders": [
+        "Epidermoid cyst",
+        "Abscess",
+        "Furuncle"
+      ],
+      "required_evidence": [
+        "Oblique view to show elevation",
+        "Scale reference where possible"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "acne_lesion_count_v0",
+      "safety_notes": "Painful, enlarging or fluctuant nodules need in-person assessment.",
+      "limitations": "Depth and firmness cannot be judged from a photograph."
+    },
+    {
+      "id": "acne_vulgaris_pattern",
+      "display_name": "Appearance consistent with an acne vulgaris pattern",
+      "parent_id": null,
+      "category_id": "acne",
+      "entry_type": "possible_condition",
+      "morphology_type": "mixed",
+      "synonyms": [
+        "common acne pattern"
+      ],
+      "relevant_regions": [
+        "forehead",
+        "cheeks",
+        "chin_jaw",
+        "nose",
+        "glabella_brow"
+      ],
+      "expected_visual_cues": [
+        "Comedones together with inflammatory lesions",
+        "Sebaceous-zone distribution"
+      ],
+      "common_confounders": [
+        "Rosacea",
+        "Perioral dermatitis",
+        "Fungal folliculitis",
+        "Drug-induced acneiform eruption"
+      ],
+      "required_evidence": [
+        "Comedones present somewhere on the face",
+        "More than one affected region"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "A pattern-level impression. The absence of comedones should move attention towards acne-like differentials."
+    },
+    {
+      "id": "folliculitis_like_pattern",
+      "display_name": "Appearance consistent with a folliculitis-like pattern",
+      "parent_id": null,
+      "category_id": "acne",
+      "entry_type": "possible_condition",
+      "morphology_type": "mixed",
+      "synonyms": [
+        "follicular pustular pattern"
+      ],
+      "relevant_regions": [
+        "chin_jaw",
+        "cheeks",
+        "forehead"
+      ],
+      "expected_visual_cues": [
+        "Uniform follicle-centred papules or pustules",
+        "Few or no comedones",
+        "Monomorphic appearance"
+      ],
+      "common_confounders": [
+        "Acne vulgaris",
+        "Pseudofolliculitis after shaving",
+        "Malassezia folliculitis"
+      ],
+      "required_evidence": [
+        "Lesions centred on follicles",
+        "Monomorphic distribution"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "acne_lesion_count_v0",
+      "limitations": "Bacterial, fungal and mechanical folliculitis cannot be separated visually."
+    },
+    {
+      "id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "macule",
+      "synonyms": [
+        "dark mark",
+        "pigmented spot"
+      ],
+      "relevant_regions": [
+        "forehead",
+        "glabella_brow",
+        "periorbital",
+        "nose",
+        "cheeks",
+        "nasolabial",
+        "perioral",
+        "chin_jaw",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "Discrete area darker than the skin around it",
+        "No measurable elevation",
+        "Border visible"
+      ],
+      "common_confounders": [
+        "Melanocytic naevus",
+        "Freckle",
+        "Seborrhoeic keratosis",
+        "Shadow in a skin fold",
+        "Hair follicle in shadow",
+        "Makeup"
+      ],
+      "required_evidence": [
+        "Sharp focus",
+        "Even lighting",
+        "Border assessable"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": true,
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "safety_notes": "Any pigmented spot that is changing, asymmetric, multi-coloured, over about 6 mm, or new in adulthood should be examined in person.",
+      "limitations": "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype."
+    },
+    {
+      "id": "post_inflammatory_hyperpigmentation",
+      "display_name": "Post-inflammatory-hyperpigmentation-like mark",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "macule",
+      "synonyms": [
+        "post-acne dark mark",
+        "PIH-like mark"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "chin_jaw",
+        "forehead",
+        "perioral"
+      ],
+      "expected_visual_cues": [
+        "Flat brown macule",
+        "Sits where a lesion was",
+        "No elevation or scale"
+      ],
+      "common_confounders": [
+        "Lentigines",
+        "Freckles",
+        "Melasma",
+        "Pigmented naevus",
+        "Residual erythema in deeper skin tones"
+      ],
+      "required_evidence": [
+        "Flat surface",
+        "Lesion-shaped outline",
+        "Colour not distorted by white balance"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": true,
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "limitations": "Age of a mark cannot be read from one photograph, so resolution cannot be predicted."
+    },
+    {
+      "id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "parent_id": null,
+      "category_id": "vascular",
+      "entry_type": "visual_finding",
+      "morphology_type": "macule",
+      "synonyms": [
+        "post-acne red mark",
+        "PIE-like mark"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "chin_jaw",
+        "forehead"
+      ],
+      "expected_visual_cues": [
+        "Flat pink or red macule",
+        "Where a lesion was",
+        "No elevation"
+      ],
+      "common_confounders": [
+        "Active inflammatory lesion",
+        "Telangiectasia",
+        "Transient flushing"
+      ],
+      "required_evidence": [
+        "Flat surface",
+        "Red rather than brown in a colour-opponent channel"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "erythema_extent_v0",
+      "limitations": "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red."
+    },
+    {
+      "id": "melasma_like_pigmentation",
+      "display_name": "Melasma-like pigmentation",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "possible_condition",
+      "morphology_type": "patch",
+      "synonyms": [
+        "symmetric facial melanosis-like pattern"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "forehead",
+        "perioral",
+        "nose"
+      ],
+      "expected_visual_cues": [
+        "Confluent brown patch",
+        "Roughly symmetric",
+        "Centrofacial, malar or mandibular pattern"
+      ],
+      "common_confounders": [
+        "Post-inflammatory hyperpigmentation",
+        "Solar lentigines",
+        "Drug-induced pigmentation",
+        "Lichen planus pigmentosus"
+      ],
+      "required_evidence": [
+        "Patch rather than discrete macules",
+        "Both sides captured",
+        "Even lighting across the face"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "limitations": "Epidermal and dermal melasma cannot be separated from ordinary RGB photographs; that needs clinical assessment or specialised imaging."
+    },
+    {
+      "id": "periorbital_hyperpigmentation",
+      "display_name": "Periorbital hyperpigmentation-like darkening",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "patch",
+      "synonyms": [
+        "under-eye darkening",
+        "dark circles"
+      ],
+      "relevant_regions": [
+        "periorbital"
+      ],
+      "expected_visual_cues": [
+        "Darkening below or around the eye",
+        "Often symmetric"
+      ],
+      "common_confounders": [
+        "Shadow cast by the orbital rim",
+        "Visible vasculature through thin skin",
+        "Tear-trough volume loss",
+        "Allergic shiners"
+      ],
+      "required_evidence": [
+        "Even, diffuse frontal lighting",
+        "No downward key light"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "limitations": "Shadow and pigment are very difficult to separate photographically; lighting alone can create or erase this finding."
+    },
+    {
+      "id": "uneven_pigmentation",
+      "display_name": "Uneven pigmentation",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "diffuse_change",
+      "synonyms": [
+        "mottled tone",
+        "uneven skin tone"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "forehead",
+        "chin_jaw",
+        "nose"
+      ],
+      "expected_visual_cues": [
+        "Raised local variance in a lightness channel",
+        "No single discrete lesion"
+      ],
+      "common_confounders": [
+        "Uneven lighting",
+        "Camera noise",
+        "Beauty-mode smoothing applied in reverse",
+        "Makeup"
+      ],
+      "required_evidence": [
+        "Uniform illumination",
+        "Low compression"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "limitations": "Highly sensitive to lighting uniformity, which this prototype measures but cannot correct."
+    },
+    {
+      "id": "solar_lentigo_like",
+      "display_name": "Solar-lentigo-like macule",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "macule",
+      "synonyms": [
+        "sun spot"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "forehead",
+        "nose",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "Well-defined uniform brown macule",
+        "Sun-exposed site"
+      ],
+      "common_confounders": [
+        "Pigmented naevus",
+        "Seborrhoeic keratosis",
+        "Lentigo maligna",
+        "Freckles"
+      ],
+      "required_evidence": [
+        "Sharp focus",
+        "Border visible"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "safety_notes": "A pigmented lesion that is changing, asymmetric, multi-coloured or over about 6 mm needs in-person dermatological review.",
+      "limitations": "This prototype does not attempt to screen pigmented lesions for malignancy and must not be used for that."
+    },
+    {
+      "id": "hypopigmented_patch",
+      "display_name": "Hypopigmented patch",
+      "parent_id": null,
+      "category_id": "pigmentation",
+      "entry_type": "visual_finding",
+      "morphology_type": "patch",
+      "synonyms": [
+        "pale patch"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "forehead",
+        "perioral",
+        "chin_jaw"
+      ],
+      "expected_visual_cues": [
+        "Area lighter than surrounding skin",
+        "Border may be sharp or gradual"
+      ],
+      "common_confounders": [
+        "Specular highlight",
+        "Pityriasis alba",
+        "Post-inflammatory hypopigmentation",
+        "Vitiligo",
+        "Tinea versicolor"
+      ],
+      "required_evidence": [
+        "No blown highlights in the area",
+        "Border assessable"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "pigment_area_contrast_v0",
+      "safety_notes": "Progressive or sharply demarcated depigmentation should be assessed in person.",
+      "limitations": "Hypopigmentation and depigmentation cannot be reliably separated without Wood's lamp examination."
+    },
+    {
+      "id": "eczematous_patch",
+      "display_name": "Eczematous patch",
+      "parent_id": null,
+      "category_id": "inflammatory",
+      "entry_type": "visual_finding",
+      "morphology_type": "patch",
+      "synonyms": [
+        "dermatitis patch",
+        "inflamed dry patch"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "periorbital",
+        "perioral",
+        "forehead",
+        "chin_jaw"
+      ],
+      "expected_visual_cues": [
+        "Erythema with scale or dryness",
+        "Ill-defined border",
+        "Sometimes excoriation"
+      ],
+      "common_confounders": [
+        "Psoriasis",
+        "Seborrhoeic dermatitis",
+        "Tinea faciei",
+        "Contact reaction to a product"
+      ],
+      "required_evidence": [
+        "Texture visible, so sharp focus and no smoothing",
+        "Scale distinguishable from makeup"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "eczema_extent_v0",
+      "limitations": "Eczema subtypes overlap visually. Itch is user-reported, never observed."
+    },
+    {
+      "id": "seborrhoeic_dermatitis_like",
+      "display_name": "Appearance consistent with a seborrhoeic-dermatitis-like pattern",
+      "parent_id": null,
+      "category_id": "inflammatory",
+      "entry_type": "possible_condition",
+      "morphology_type": "patch",
+      "synonyms": [
+        "sebo-dermatitis-like pattern"
+      ],
+      "relevant_regions": [
+        "glabella_brow",
+        "nose",
+        "nasolabial",
+        "forehead"
+      ],
+      "expected_visual_cues": [
+        "Greasy yellowish scale",
+        "Erythema in sebaceous zones",
+        "Nasolabial and brow involvement"
+      ],
+      "common_confounders": [
+        "Psoriasis",
+        "Rosacea",
+        "Contact dermatitis",
+        "Dry skin with flaking"
+      ],
+      "required_evidence": [
+        "Brow, nasolabial and scalp margin visible",
+        "Scale distinguishable"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "eczema_extent_v0",
+      "limitations": "Scalp involvement, which matters for this pattern, is usually outside the captured views."
+    },
+    {
+      "id": "perioral_dermatitis_like",
+      "display_name": "Appearance consistent with a perioral-dermatitis-like eruption",
+      "parent_id": null,
+      "category_id": "inflammatory",
+      "entry_type": "possible_condition",
+      "morphology_type": "mixed",
+      "synonyms": [
+        "periorificial dermatitis-like eruption"
+      ],
+      "relevant_regions": [
+        "perioral",
+        "nasolabial",
+        "periorbital"
+      ],
+      "expected_visual_cues": [
+        "Small papules and pustules around the mouth",
+        "Clear zone immediately next to the lip margin",
+        "Background erythema and fine scale"
+      ],
+      "common_confounders": [
+        "Acne vulgaris",
+        "Rosacea",
+        "Contact dermatitis",
+        "Irritation from toothpaste or lip products"
+      ],
+      "required_evidence": [
+        "Perioral area unobstructed",
+        "Lip margin visible"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "eczema_extent_v0",
+      "limitations": "Topical steroid history, which is central to this pattern, is not available from photographs."
+    },
+    {
+      "id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "parent_id": null,
+      "category_id": "vascular",
+      "entry_type": "visual_finding",
+      "morphology_type": "diffuse_change",
+      "synonyms": [
+        "background redness",
+        "facial redness"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "nose",
+        "chin_jaw",
+        "forehead"
+      ],
+      "expected_visual_cues": [
+        "Raised redness across a region rather than at a point",
+        "No discrete border"
+      ],
+      "common_confounders": [
+        "Transient flushing",
+        "Heat, exercise or alcohol",
+        "White-balance shift",
+        "Warm artificial lighting",
+        "Recent cleansing"
+      ],
+      "required_evidence": [
+        "Neutral white balance",
+        "No recent exertion, heat or product application"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "erythema_extent_v0",
+      "limitations": "A single photograph cannot separate fixed redness from a transient flush."
+    },
+    {
+      "id": "rosacea_like_pattern",
+      "display_name": "Appearance consistent with a rosacea-like pattern",
+      "parent_id": null,
+      "category_id": "vascular",
+      "entry_type": "possible_condition",
+      "morphology_type": "mixed",
+      "synonyms": [
+        "centrofacial erythema pattern"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "nose",
+        "glabella_brow",
+        "chin_jaw"
+      ],
+      "expected_visual_cues": [
+        "Centrofacial erythema",
+        "Papules or pustules without comedones",
+        "Visible vessels in some cases"
+      ],
+      "common_confounders": [
+        "Acne vulgaris",
+        "Seborrhoeic dermatitis",
+        "Lupus-related erythema",
+        "Photodamage"
+      ],
+      "required_evidence": [
+        "Centrofacial distribution",
+        "Comedones absent",
+        "Both profiles captured"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "erythema_extent_v0",
+      "limitations": "Overlaps with acne and with seborrhoeic dermatitis. Subtype classification is not attempted."
+    },
+    {
+      "id": "telangiectasia_like",
+      "display_name": "Telangiectasia-like visible vessels",
+      "parent_id": null,
+      "category_id": "vascular",
+      "entry_type": "visual_finding",
+      "morphology_type": "linear_lesion",
+      "synonyms": [
+        "thread veins",
+        "visible capillaries"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "nose",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "Fine linear or branching red vessels",
+        "Does not blanch in a still image"
+      ],
+      "common_confounders": [
+        "Image compression artefacts",
+        "Fine hair",
+        "Sharpening halos"
+      ],
+      "required_evidence": [
+        "High resolution",
+        "Low compression",
+        "Sharp focus"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "erythema_extent_v0",
+      "limitations": "Needs resolution that most phone photographs at arm's length do not provide."
+    },
+    {
+      "id": "atrophic_scar_like",
+      "display_name": "Atrophic-scar-like depression",
+      "parent_id": null,
+      "category_id": "scarring",
+      "entry_type": "visual_finding",
+      "morphology_type": "scar",
+      "synonyms": [
+        "depressed acne scar"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "chin_jaw",
+        "forehead",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "Surface depression with a shadowed edge under oblique light",
+        "No active erythema required"
+      ],
+      "common_confounders": [
+        "Enlarged pores",
+        "Shadow from texture",
+        "Active lesion crater"
+      ],
+      "required_evidence": [
+        "Oblique lighting or a profile view",
+        "Sharp focus"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "not_applicable",
+      "limitations": "Ice-pick, boxcar and rolling subtypes need surface relief that flat frontal lighting removes; this prototype does not subtype them."
+    },
+    {
+      "id": "hypertrophic_scar_like",
+      "display_name": "Hypertrophic-scar-like elevation",
+      "parent_id": null,
+      "category_id": "scarring",
+      "entry_type": "visual_finding",
+      "morphology_type": "scar",
+      "synonyms": [
+        "raised scar"
+      ],
+      "relevant_regions": [
+        "chin_jaw",
+        "cheeks",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "Raised firm-looking plaque at a prior lesion site",
+        "Often pink or hyperpigmented"
+      ],
+      "common_confounders": [
+        "Keloid",
+        "Dermatofibroma",
+        "Active nodule"
+      ],
+      "required_evidence": [
+        "Oblique view to show elevation"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "not_applicable",
+      "limitations": "Hypertrophic scars and keloids cannot be separated without history and palpation."
+    },
+    {
+      "id": "enlarged_pores",
+      "display_name": "Enlarged follicular openings",
+      "parent_id": null,
+      "category_id": "texture",
+      "entry_type": "visual_finding",
+      "morphology_type": "surface_texture",
+      "synonyms": [
+        "large pores",
+        "visible pores"
+      ],
+      "relevant_regions": [
+        "nose",
+        "cheeks",
+        "forehead"
+      ],
+      "expected_visual_cues": [
+        "Repeating small dark openings",
+        "Follicular spacing"
+      ],
+      "common_confounders": [
+        "Open comedones",
+        "Atrophic scars",
+        "Image noise",
+        "Over-sharpening"
+      ],
+      "required_evidence": [
+        "High resolution",
+        "Diffuse light",
+        "No makeup"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "not_applicable",
+      "limitations": "Apparent pore size depends strongly on resolution, sharpening and sebum."
+    },
+    {
+      "id": "surface_scaling",
+      "display_name": "Dry, scaling surface",
+      "parent_id": null,
+      "category_id": "texture",
+      "entry_type": "visual_finding",
+      "morphology_type": "surface_texture",
+      "synonyms": [
+        "flaking",
+        "dry patch"
+      ],
+      "relevant_regions": [
+        "cheeks",
+        "forehead",
+        "perioral",
+        "nose",
+        "glabella_brow"
+      ],
+      "expected_visual_cues": [
+        "Fine pale flakes lifting from the surface",
+        "Raised high-frequency texture energy"
+      ],
+      "common_confounders": [
+        "Powder makeup",
+        "Dried product residue",
+        "Fine hair",
+        "Sensor noise"
+      ],
+      "required_evidence": [
+        "No makeup over the area",
+        "Sharp focus",
+        "Low compression"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "eczema_extent_v0",
+      "limitations": "Visually indistinguishable from powder or product residue in many photographs."
+    },
+    {
+      "id": "sebum_shine",
+      "display_name": "Sebum-related surface shine",
+      "parent_id": null,
+      "category_id": "texture",
+      "entry_type": "visual_finding",
+      "morphology_type": "surface_texture",
+      "synonyms": [
+        "oily shine",
+        "T-zone shine"
+      ],
+      "relevant_regions": [
+        "nose",
+        "forehead",
+        "cheeks",
+        "chin_jaw"
+      ],
+      "expected_visual_cues": [
+        "Broad specular highlight following the surface, not a light source"
+      ],
+      "common_confounders": [
+        "Flash or window reflection",
+        "Sweat",
+        "Dewy-finish products",
+        "Sunscreen film"
+      ],
+      "required_evidence": [
+        "Diffuse lighting",
+        "Known light direction",
+        "No flash"
+      ],
+      "questionnaire_context_helps": true,
+      "requires_specialist_confirmation": false,
+      "photographs_sufficient": "limited",
+      "severity_scale_id": "not_applicable",
+      "limitations": "Shine and reflected light are the same signal; this is reported as an observation about the photograph, not a measurement of sebum."
+    },
+    {
+      "id": "unclassified_lesion",
+      "display_name": "Lesion present, classification uncertain",
+      "parent_id": null,
+      "category_id": "other",
+      "entry_type": "visual_finding",
+      "morphology_type": "unspecified",
+      "synonyms": [
+        "unclassified finding"
+      ],
+      "relevant_regions": [
+        "forehead",
+        "glabella_brow",
+        "periorbital",
+        "nose",
+        "cheeks",
+        "nasolabial",
+        "perioral",
+        "chin_jaw",
+        "other"
+      ],
+      "expected_visual_cues": [
+        "A region differs from surrounding skin",
+        "No label reaches the reporting threshold"
+      ],
+      "common_confounders": [
+        "Shadow",
+        "Hair",
+        "Makeup",
+        "Debris",
+        "Motion blur"
+      ],
+      "required_evidence": [
+        "Better capture conditions for a second attempt"
+      ],
+      "questionnaire_context_helps": false,
+      "requires_specialist_confirmation": true,
+      "photographs_sufficient": false,
+      "severity_scale_id": "not_applicable",
+      "limitations": "Reported so that something visible is not silently dropped. It carries no interpretation."
+    }
+  ]
+}

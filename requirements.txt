@@ -1,0 +1,8 @@
+numpy>=2.1
+pillow>=11
+opencv-python-headless>=4.10
+mediapipe>=0.10.21
+pydantic>=2.9
+
+# development
+pytest>=8
