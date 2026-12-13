@@ -166,6 +166,44 @@ for (const testCase of CASES) {
   }
 }
 
+/* The page recomputes the seven gates from the raw runs while the overview
+ * tile and the recommendation read them from the scorecard. gatesOf() says
+ * report.py is authoritative; this is what makes that true rather than a
+ * hope. It went unchecked once and the published page showed a model clearing
+ * every gate three screens below a tile saying it did not. */
+let gatesCompared = 0;
+{
+  const { AGG, gatesOf } = await import("./app.js");
+  const { SCORECARD } = await import("./data.js");
+  const fromPython = {};
+  for (const m of SCORECARD.models || []) fromPython[m.model_key] = m;
+  let compared = 0;
+  for (const [key, agg] of Object.entries(AGG)) {
+    const py = fromPython[key];
+    if (!py || !py.gates) continue;
+    compared++;
+    const mine = gatesOf(agg);
+    for (const gate of Object.keys(mine)) {
+      if (!(gate in py.gates)) {
+        problems.push("gates: " + key + ": the page has a gate the scorecard does not: " + gate);
+      } else if (mine[gate] !== py.gates[gate]) {
+        problems.push("gates: " + key + "." + gate + ": page=" + mine[gate]
+          + " scorecard=" + py.gates[gate]);
+      }
+    }
+    for (const gate of Object.keys(py.gates)) {
+      if (!(gate in mine)) {
+        problems.push("gates: " + key + ": the scorecard has a gate the page does not: " + gate);
+      }
+    }
+  }
+  // Printed on its own line rather than pushed into report[]: that list is
+  // views and wired regions measured in characters, and a model count filed
+  // under "characters" is the kind of small lie this file exists to catch.
+  if (!compared) problems.push("gates: no model could be compared with the scorecard");
+  else gatesCompared = compared;
+}
+
 const matrixHost = document.getElementById("matrix-host").innerHTML;
 if (RUNS.length && matrixHost.length < 500) {
   problems.push("matrix: the grid did not draw (" + matrixHost.length + " characters)");
@@ -184,6 +222,10 @@ process.stdout.write("selfcheck: " + viewCount + " views + "
   + MODELS.benchmarked.length + " models\n");
 for (const [name, size] of report) {
   process.stdout.write("  " + name.padEnd(18) + String(size).padStart(8) + " characters\n");
+}
+if (gatesCompared) {
+  process.stdout.write("  seven gates recomputed from the runs and matched against the "
+    + "scorecard for " + gatesCompared + " model(s)\n");
 }
 if (problems.length) {
   process.stdout.write("\n" + problems.length + " PROBLEM(S):\n");
