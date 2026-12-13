@@ -8,9 +8,18 @@ record with its latency, token counts, retries and failure kind.
 
 ## The answer
 
-**Use Gemini 3.1 Flash-Lite.** It is the only model that passes all seven pass/fail
-checks. It failed none of its 36 calls, answers in 8.8 seconds at the 95th percentile, and
-costs about $0.0027 per summary.
+**Use GPT-OSS 120B on Groq.** Two of the eight models pass all seven pass/fail checks,
+and this is the cheaper and faster of them. It failed none of its 36 calls, answers in 5.5
+seconds at the 95th percentile, and costs about $0.0011 per summary.
+
+**Gemini 3.1 Flash-Lite is the fallback.** It also passes all seven, also failed none of
+its 36 calls, at 8.8 seconds and $0.0027 — about twice the cost and half again the wait.
+Prefer it if you would rather stay on Google infrastructure.
+
+One caveat on that speed, set out in full on page 3 of the report: the Groq free tier
+allows 8,000 tokens a minute, so the model is held at its lowest reasoning setting. The
+Gemma models and 3.8 Flash reject reasoning control outright, so the comparison is not
+quite like-for-like.
 
 Two findings matter more than the ranking:
 
@@ -22,7 +31,7 @@ Two findings matter more than the ranking:
 
 ## See the results
 
-**In a browser:** <https://jneha1401.github.io/Dermasutra_ai_model_benchmarking/>
+**In a browser:** <https://jneha1401.github.io/DERMASUTRA_LLM/llm-benchmark/>
 
 **Or offline:** open **`dist/dermasutra-benchmark.html`** by double-clicking it. That one
 file contains every number, every test case and every response. No install, no server, no
