@@ -3576,8 +3576,20 @@ function verdictBlock() {
   const injTested = models.filter((m) => m.injection_tested).length;
   const perfect = graded.filter((m) => m.gates_passed === m.gates_total).length;
 
+  // Derived rather than asserted. This read "the only model that clears every
+  // hard gate" while the tile directly beneath it said 2/8: true when one
+  // model passed, never revisited when a second one did.
+  const alsoClean = graded.filter((m) => m.gates_passed === m.gates_total
+    && m.model_key !== best.model_key);
+  const gateClaim = perfect <= 1
+    ? "It is the only model that clears every hard gate. "
+    : "It is one of " + numberWord(perfect) + " that clear every hard gate, and "
+      + "the cheaper and faster of them"
+      + (alsoClean.length === 1 ? ", ahead of " + esc(alsoClean[0].display_name) : "")
+      + ". ";
+
   // Said plainly, with the one caveat that decides whether it is usable.
-  const because = "It is the only model that clears every hard gate. "
+  const because = gateClaim
     + "<b>" + money(best.cost_per_valid_output_usd) + "</b> per summary and "
     + "<b>" + num(best.latency_p95_s, 1) + " s</b> at the 95th percentile, with "
     + "<b>" + pct(1 - (best.api_failure_rate || 0), 0) + "</b> of first attempts "

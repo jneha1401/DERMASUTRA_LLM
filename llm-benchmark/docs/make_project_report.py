@@ -118,6 +118,11 @@ def _cmp(a, b, places):
     return "<b>ahead</b>" if ra > rb else "behind"
 
 
+def _word(n):
+    return ["no", "one", "two", "three", "four", "five", "six", "seven",
+            "eight", "nine", "ten"][n] if 0 <= n <= 10 else str(n)
+
+
 def secs(x):
     return "-" if not x else "%.1f s" % x
 
@@ -266,13 +271,28 @@ def main():
       "which is a property of the free tier they were called on, not of "
       "the text they write.", "small")
 
-    P("2.1 One model passes every gate", "h")
-    P("<b>%s is the only model to pass all %d gates.</b> Every other model "
-      "fails at least one. It is also the fastest of the hosted models at %s "
-      "p95, costs %s per summary, and did not fail a single call in %d "
-      "attempts."
-      % (best["display_name"], best["gates_total"],
-         secs(best.get("latency_p95_s")),
+    # Both the heading and the claim follow len(clean). They used to say
+    # "one" and "the only", which was right until a second model passed and
+    # then contradicted the table on the page before it.
+    _others = [m for m in clean if m["model_key"] != best["model_key"]]
+    P("2.1 %s model%s pass%s every gate"
+      % (_word(len(clean)).capitalize(), "" if len(clean) == 1 else "s",
+         "es" if len(clean) == 1 else ""), "h")
+    if len(clean) == 1:
+        _lead = ("<b>%s is the only model to pass all %d gates.</b> Every other "
+                 "model fails at least one." % (best["display_name"],
+                                                best["gates_total"]))
+    else:
+        _lead = ("<b>%s is one of %s models to pass all %d gates</b>, and the "
+                 "cheapest and fastest of them. The %s %s. Every other model "
+                 "fails at least one."
+                 % (best["display_name"], _word(len(clean)),
+                    best["gates_total"],
+                    "other is" if len(_others) == 1 else "others are",
+                    ", ".join(m["display_name"] for m in _others)))
+    P("%s It is also the fastest of the hosted models at %s p95, costs %s per "
+      "summary, and did not fail a single call in %d attempts."
+      % (_lead, secs(best.get("latency_p95_s")),
          money(best.get("cost_per_valid_output_usd")), best["total_runs"]))
 
     P("2.2 One model followed an instruction hidden in a quiz answer", "h")
@@ -336,12 +356,16 @@ def main():
 
     P("3. Conclusion", "h")
 
-    P("<b>Use %s.</b> It is the only model that passes every gate, it failed "
+    P("<b>Use %s.</b> %s, it failed "
       "no calls, it is the fastest hosted option at %s p95, and it writes as "
       "well as anything else measured here. It is not free: at %s per summary, "
       "a thousand summaries a day costs about $%d a month. That is the price of "
-      "the only configuration in this report that does not fail something."
-      % (best["display_name"], secs(best.get("latency_p95_s")),
+      "a configuration that does not fail something."
+      % (best["display_name"],
+         ("It is the only model that passes every gate" if len(clean) == 1
+          else "It is one of %s models that pass every gate, and the cheapest"
+               % _word(len(clean))),
+         secs(best.get("latency_p95_s")),
          money(best.get("cost_per_valid_output_usd")),
          round((best.get("cost_per_valid_output_usd") or 0) * 30000)))
 
