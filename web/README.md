@@ -16,8 +16,7 @@ python -m http.server 8791 --directory cv_prototype/web
 ```
 
 Then open <http://localhost:8791>. It must be served over HTTP — ES modules and `fetch`
-do not work from `file://`. There is also a `cv-prototype-dashboard` entry in
-`.claude/launch.json`.
+do not work from `file://`.
 
 Query parameters:
 

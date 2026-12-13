@@ -1,6 +1,6 @@
 # Master Prompt: Multimodal AI Skin Analysis and 3D Facial Condition Mapping
 
-## Instructions to Claude Code
+## Instructions
 
 Act as a senior computer-vision engineer, ML researcher, full-stack
 architect, 3D graphics engineer, and careful dermatology-AI researcher.
