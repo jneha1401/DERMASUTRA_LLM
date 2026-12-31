@@ -38,7 +38,8 @@ specific to Groq.
 
 In full, exactly as it stands in the file - every field, nothing removed,
 nothing reworded. The free-text fields are the project's own notes and are
-part of the record. See note 2 below on `disabled_reason`.
+part of the record. Note 2 below records the one way this differs from the
+entry as it stood on the day of the run.
 
 ```yaml
 defaults:
@@ -49,13 +50,6 @@ defaults:
 
 models:
   - key: groq-gpt-oss-120b
-    disabled_reason: >-
-      Added to the registry but not yet measured: enable it and run a pass. It
-      is the most useful addition available, because the measured slate is five
-      Google models out of seven and this is a different lineage entirely -
-      OpenAI's open-weight release, on Groq's hardware. It is also vendor-
-      disjoint from the llama3.1:8b judge, so its language scores need no
-      discount - which the retired Llama entry on this key could not claim.
     display_name: "GPT-OSS 120B"
     provider: Groq
     family: gpt-oss
@@ -102,7 +96,9 @@ models:
       reflects reasoning deliberately turned down.
     rationale: >-
       A new vendor lineage for one free key, and the cheapest way to test
-      whether the Google-heavy slate is flattering Google. Set GROQ_API_KEY.
+      whether the Google-heavy slate is flattering Google. It is also
+      vendor-disjoint from the llama3.1:8b judge, so its language scores
+      need no discount. Set GROQ_API_KEY.
 ```
 
 ## The request body sent
@@ -165,15 +161,20 @@ control at the same setting.
 This is also recorded in `config/models.yaml` under `known_constraints` for
 this model.
 
-### 2. One field in the entry is out of date
+### 2. One field has been removed since the run
 
-**`disabled_reason` still reads "Added to the registry but not yet measured".
-It no longer applies.** It was written when the model was registered and not
-yet run, and it was never cleared once the run happened. `enabled: true` is
-the field that governs, and the 36 call records above are the evidence that
-the model was measured.
+**On the day of the run the entry also carried a `disabled_reason` field
+reading "Added to the registry but not yet measured". It has since been
+removed, and it is the only difference between the entry above and the entry
+as it stood during the benchmark.**
 
-It is left in place here rather than quietly edited, because this document is
-a record of the configuration as it stood during the benchmark and removing a
-field from it would make the copy less faithful, not more. It is worth
-clearing in the repository separately.
+It was written when the model was registered and had not yet been run, and it
+was never cleared once the run happened. It changed nothing: `enabled: true`
+is the field that governs, the field is only read for models that are
+switched off, and the 36 call records are the evidence that the model was
+measured. But an entry that says both `enabled: true` and "not yet measured"
+is confusing to read, so it has been cleared.
+
+One sentence in it was worth keeping and has moved into `rationale`: that this
+model shares no vendor with the `llama3.1:8b` judge, so its language scores
+need no discount for a judge marking its own family.

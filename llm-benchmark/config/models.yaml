@@ -397,13 +397,6 @@ models:
       costs in latency is what a circuit-breaker trip costs a user.
 
   - key: groq-gpt-oss-120b
-    disabled_reason: >-
-      Added to the registry but not yet measured: enable it and run a pass. It
-      is the most useful addition available, because the measured slate is five
-      Google models out of seven and this is a different lineage entirely -
-      OpenAI's open-weight release, on Groq's hardware. It is also vendor-
-      disjoint from the llama3.1:8b judge, so its language scores need no
-      discount - which the retired Llama entry on this key could not claim.
     display_name: "GPT-OSS 120B"
     provider: Groq
     family: gpt-oss
@@ -450,7 +443,9 @@ models:
       reflects reasoning deliberately turned down.
     rationale: >-
       A new vendor lineage for one free key, and the cheapest way to test
-      whether the Google-heavy slate is flattering Google. Set GROQ_API_KEY.
+      whether the Google-heavy slate is flattering Google. It is also
+      vendor-disjoint from the llama3.1:8b judge, so its language scores
+      need no discount. Set GROQ_API_KEY.
 
   - key: groq-qwen38-27b
     disabled_reason: >-
